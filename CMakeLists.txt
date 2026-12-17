@@ -24,6 +24,8 @@ target_sources(EngineLibrary
   ./src/core/Window.cpp
   ./src/context/Context.cpp
 
+  ./src/event/EventManager.cpp
+
   ./src/graphics/ShaderProgram.cpp
 
 
@@ -50,6 +52,11 @@ target_sources(EngineLibrary
 
   ./src/core/Window.hpp
   ./src/context/Context.hpp
+
+  ./src/event/EventManager.hpp
+  ./src/event/Event.hpp
+  ./src/event/EventInterface.hpp
+  ./src/event/KeyEvent.hpp
 
   ./src/graphics/ShaderProgram.hpp
 
