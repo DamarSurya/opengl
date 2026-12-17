@@ -8,6 +8,7 @@
 #include <sstream>
 #include <string>
 #include <utility>
+#include <filesystem>
 
 namespace rona {
 
@@ -79,7 +80,7 @@ auto ShaderProgram::Upload(const char* vs_source, const char* fs_source) -> void
     throw Exception("ShaderProgram::Upload(): Failed to link program.");
 }
 auto ShaderProgram::Load(std::string_view vs_path, std::string_view fs_path) -> void {
-  Logger::Debug("ShaderProgram::Load(): Loading...");
+  Logger::Debug("ShaderProgram::Load(): Loading shader.\n\tVS Path: {}.\n\tFS Path: {}.", vs_path, fs_path);
   if (!std::filesystem::exists(vs_path))
     throw Exception("ShaderProgram::Load(): Vertex shader path doesn't exist. Path: {}", vs_path);
   if (!std::filesystem::exists(fs_path))
@@ -92,10 +93,10 @@ auto ShaderProgram::Load(std::string_view vs_path, std::string_view fs_path) -> 
   const char* fs_source = fs_str.c_str();
 
   Upload(vs_source, fs_source);
-  Logger::Debug("ShaderProgram::Load(): Complete.");
+  Logger::Debug("ShaderProgram::Load(): Complete.\n");
 }
 auto ShaderProgram::LoadFromDir(std::string_view dir_path) -> void {
-  Load(std::string(dir_path) + "/vs.glsl" , std::string(dir_path) + "/fs_path");
+  Load(std::string(dir_path) + "/vs.glsl" , std::string(dir_path) + "/fs.glsl");
 }
 
 } // namespace rona

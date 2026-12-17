@@ -18,7 +18,9 @@ auto main(int argc, char** argv) -> int {
   try {
     auto engine = rona::CreateEngine(window_config, context_config);
 
-    rona::ShaderProgram shader("../res/shaders/trig/vs.glsl", "../res/shaders/trig/fs.glsl");
+    //rona::ShaderProgram shader("../res/shaders/trig/vs.glsl", "../res/shaders/trig/fs.glsl");
+    rona::ShaderProgram shader;
+    shader.LoadFromDir("../res/shaders/trig");
   } catch (const std::exception& e) {
     rona::Logger::Critical("Exception caught: {}.", e.what());
   }
