@@ -1,0 +1,4 @@
+/data/data/com.termux/files/home/opengl/build/CMakeFiles/EngineLibrary.dir
+/data/data/com.termux/files/home/opengl/build/CMakeFiles/main.dir
+/data/data/com.termux/files/home/opengl/build/CMakeFiles/edit_cache.dir
+/data/data/com.termux/files/home/opengl/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,32 @@
+[
+{
+  "directory": "/data/data/com.termux/files/home/opengl/build",
+  "command": "/data/data/com.termux/files/usr/bin/cc  -I/data/data/com.termux/files/home/opengl/./src -I/data/data/com.termux/files/home/opengl/./lib/spdlog/include -O2 -g -DNDEBUG -o CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o -c /data/data/com.termux/files/home/opengl/src/glad/glad.c",
+  "file": "/data/data/com.termux/files/home/opengl/src/glad/glad.c",
+  "output": "CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o"
+},
+{
+  "directory": "/data/data/com.termux/files/home/opengl/build",
+  "command": "/data/data/com.termux/files/usr/bin/c++  -I/data/data/com.termux/files/home/opengl/./src -I/data/data/com.termux/files/home/opengl/./lib/spdlog/include -O2 -g -DNDEBUG -std=gnu++23 -o CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o -c /data/data/com.termux/files/home/opengl/src/Engine.cpp",
+  "file": "/data/data/com.termux/files/home/opengl/src/Engine.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o"
+},
+{
+  "directory": "/data/data/com.termux/files/home/opengl/build",
+  "command": "/data/data/com.termux/files/usr/bin/c++  -I/data/data/com.termux/files/home/opengl/./src -I/data/data/com.termux/files/home/opengl/./lib/spdlog/include -O2 -g -DNDEBUG -std=gnu++23 -o CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o -c /data/data/com.termux/files/home/opengl/src/core/Window.cpp",
+  "file": "/data/data/com.termux/files/home/opengl/src/core/Window.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o"
+},
+{
+  "directory": "/data/data/com.termux/files/home/opengl/build",
+  "command": "/data/data/com.termux/files/usr/bin/c++  -I/data/data/com.termux/files/home/opengl/./src -I/data/data/com.termux/files/home/opengl/./lib/spdlog/include -O2 -g -DNDEBUG -std=gnu++23 -o CMakeFiles/EngineLibrary.dir/src/context/Context.cpp.o -c /data/data/com.termux/files/home/opengl/src/context/Context.cpp",
+  "file": "/data/data/com.termux/files/home/opengl/src/context/Context.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/context/Context.cpp.o"
+},
+{
+  "directory": "/data/data/com.termux/files/home/opengl/build",
+  "command": "/data/data/com.termux/files/usr/bin/c++  -I/data/data/com.termux/files/home/opengl/./src -I/data/data/com.termux/files/home/opengl/./lib/spdlog/include -O2 -g -DNDEBUG -std=gnu++23 -o CMakeFiles/main.dir/main.cpp.o -c /data/data/com.termux/files/home/opengl/main.cpp",
+  "file": "/data/data/com.termux/files/home/opengl/main.cpp",
+  "output": "CMakeFiles/main.dir/main.cpp.o"
+}
+]

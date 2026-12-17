@@ -1,0 +1,2 @@
+/data/data/com.termux/files/usr/bin/llvm-ar qc libEngineLibrary.a CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o CMakeFiles/EngineLibrary.dir/src/context/Context.cpp.o
+/data/data/com.termux/files/usr/bin/llvm-ranlib libEngineLibrary.a
