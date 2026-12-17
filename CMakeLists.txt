@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.12)
 project(main)
 
 set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_COMPILER clang++)
+set(CMAKE_C_COMPILER clang)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 
@@ -12,6 +14,7 @@ find_package(fmt REQUIRED)
 find_package(SDL3 REQUIRED)
 find_package(assimp REQUIRED)
 
+add_compile_options( -Wall -Wextra )
 
 target_sources(EngineLibrary
   PRIVATE
@@ -20,6 +23,8 @@ target_sources(EngineLibrary
   ./src/Engine.cpp
   ./src/core/Window.cpp
   ./src/context/Context.cpp
+
+  ./src/graphics/ShaderProgram.cpp
 
 
   PUBLIC
@@ -33,6 +38,10 @@ target_sources(EngineLibrary
 
   ./src/Engine.hpp
 
+  ./src/types/Types.hpp
+  ./src/types/ID_Type.hpp
+  ./src/types/GLTypes.hpp
+
   ./src/logger/Logger.hpp
   ./src/error/Exception.hpp
 
@@ -41,6 +50,8 @@ target_sources(EngineLibrary
 
   ./src/core/Window.hpp
   ./src/context/Context.hpp
+
+  ./src/graphics/ShaderProgram.hpp
 
 )
 
@@ -56,5 +67,6 @@ target_link_libraries(main
   SDL3
   assimp
 
+  -fsanitize=address -g
 
 )

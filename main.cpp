@@ -1,11 +1,9 @@
 #include "Engine.hpp"
 
-#include "types/GLTypes.hpp"
+#include "graphics/ShaderProgram.hpp"
 
 auto main(int argc, char** argv) -> int {
   rona::Logger::SetLevel(rona::Logger::debug);
-
-
 
   auto window_config = rona::WindowConfig();
   window_config.title = "window";
@@ -20,6 +18,7 @@ auto main(int argc, char** argv) -> int {
   try {
     auto engine = rona::CreateEngine(window_config, context_config);
 
+    rona::ShaderProgram shader("../res/shaders/trig/vs.glsl", "../res/shaders/trig/fs.glsl");
   } catch (const std::exception& e) {
     rona::Logger::Critical("Exception caught: {}.", e.what());
   }
