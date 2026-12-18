@@ -14,12 +14,16 @@ public:
 
   ~Engine();
   auto Destroy() -> void;
+  auto Run() -> void;
 
 private:
   std::unique_ptr<EngineImpl> _impl;
+  bool _killed{false};
 
   Engine() = default;
   Engine(const WindowConfig& window_config, const ContextConfig& context_config);
+
+  
 
 };
 

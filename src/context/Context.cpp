@@ -42,15 +42,17 @@ auto Context::Destroy() -> void {
   if (_impl == nullptr) return;
   Logger::Debug("Context::Destroy(): Destroying context...");
   SDL_GL_DestroyContext(_impl->context);
+  _impl.reset();
+  Logger::Debug("Context::Destroy(): Complete.");
 }
 
 
 Context::Context(Context&& rhs) {
-  _impl.reset();
+  Destroy();
   _impl = std::move(rhs._impl);
 }
 Context& Context::operator=(Context&& rhs) {
-  _impl.reset();
+  Destroy();
   _impl = std::move(rhs._impl);
   return *this;
 }
@@ -63,7 +65,7 @@ Context::Context(Window* window, const ContextConfig& config) {
   if (!SDL_WasInit(SDL_INIT_VIDEO)) throw Exception("SDL was not initialized.");
 
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, config.version_major);
-  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, config.version_major);
+  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, config.version_minor);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, ContextProfileToSDL(config.profile));
   
   SDL_GLContext context = SDL_GL_CreateContext(static_cast<SDL_Window*>(window->GetWindowHandle()));

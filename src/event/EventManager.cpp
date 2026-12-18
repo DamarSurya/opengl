@@ -1,36 +1,867 @@
 #include "EventManager.hpp"
-#include "KeyEvent.hpp"
-
 #include <SDL3/SDL_events.h>
 
-namespace rona {
-static auto TranslateKeyToSDLK(rona::Key key) -> SDL_Keycode;
-static auto TranslateSDLKToKey(SDL_Keycode keycode) -> Key;
+#include "EventBus.hpp"
+#include "EventType.hpp"
+#include "KeyEvent.hpp"
 
+namespace rona {
+
+static auto TranslateEventTypeToSDL(rona::EventTypeEnum type) -> SDL_EventType;
+static auto TranslateEventTypeToRona(SDL_EventType type) -> EventTypeEnum;
+
+static auto TranslateKeyToSDLK(rona::Key key) -> SDL_Keycode;
+static auto TranslateKeyToRona(SDL_Keycode keycode) -> Key;
+
+[[nodiscard]]
+auto EventManager::Instance() -> EventManager& {
+  static auto obj = EventManager();
+  return obj;
+}
 
 EventManager::EventManager() {
   keys.reserve(NUMBER_OF_KEYS);
 }
 
-
 auto EventManager::PollEvent() -> void {
+
+  for (auto& it : keys) {
+    auto& key = it.second;
+    if (key.state == Keystate::Pressed)
+      key.state = Keystate::Down;
+    else if (key.state == Keystate::Released)
+      key.state = Keystate::Up;
+  }
+
   SDL_Event e;
   while (SDL_PollEvent(&e)) {
+    EventType eventType = TranslateEventTypeToRona(static_cast<SDL_EventType>(e.type));
+
+    EventBus::Emit<EventType>(eventType);
+
     if (e.type == SDL_EVENT_KEY_DOWN) {
-      auto mapped_key = TranslateSDLKToKey(e.key.key);
+      auto mapped_key = TranslateKeyToRona(e.key.key);
       auto& key = keys[mapped_key];
       key.state = (key.state == Keystate::Pressed || e.key.repeat) ? Keystate::Down : Keystate::Pressed;
+      EventBus::Emit<KeyEvent>(KeyEvent(mapped_key, Keymod::NONE, key.state));
     } else if (e.type == SDL_EVENT_KEY_UP) {
-      auto mapped_key = TranslateSDLKToKey(e.key.key);
+      auto mapped_key = TranslateKeyToRona(e.key.key);
       auto& key = keys[mapped_key];
-      key.state = (key.state == Keystate::Released) ? Keystate::Up : Keystate::Released;
+      EventBus::Emit<KeyEvent>(KeyEvent(mapped_key, Keymod::NONE, key.state));
     }
   }
 }
-auto EventManager::EndProcess() -> void {
 
+} // namespace rona
+
+namespace rona {
+
+auto TranslateEventTypeToStr(EventTypeEnum type) -> const char* {
+  switch (type) {
+  case EventTypeEnum::FIRST:
+    return "FIRST";
+  case EventTypeEnum::QUIT:
+    return "QUIT";
+  case EventTypeEnum::TERMINATING:
+    return "TERMINATING";
+  case EventTypeEnum::LOW_MEMORY:
+    return "LOW_MEMORY";
+  case EventTypeEnum::WILL_ENTER_BACKGROUND:
+    return "WILL_ENTER_BACKGROUND";
+  case EventTypeEnum::DID_ENTER_BACKGROUND:
+    return "DID_ENTER_BACKGROUND";
+  case EventTypeEnum::WILL_ENTER_FOREGROUND:
+    return "WILL_ENTER_FOREGROUND";
+  case EventTypeEnum::DID_ENTER_FOREGROUND:
+    return "DID_ENTER_FOREGROUND";
+  case EventTypeEnum::LOCALE_CHANGED:
+    return "LOCALE_CHANGED";
+  case EventTypeEnum::SYSTEM_THEME_CHANGED:
+    return "SYSTEM_THEME_CHANGED";
+  case EventTypeEnum::DISPLAY_ORIENTATION:
+    return "DISPLAY_ORIENTATION";
+  case EventTypeEnum::DISPLAY_ADDED:
+    return "DISPLAY_ADDED";
+  case EventTypeEnum::DISPLAY_REMOVED:
+    return "DISPLAY_REMOVED";
+  case EventTypeEnum::DISPLAY_MOVED:
+    return "DISPLAY_MOVED";
+  case EventTypeEnum::DISPLAY_DESKTOP_MODE_CHANGED:
+    return "DISPLAY_DESKTOP_MODE_CHANGED";
+  case EventTypeEnum::DISPLAY_CURRENT_MODE_CHANGED:
+    return "DISPLAY_CURRENT_MODE_CHANGED";
+  case EventTypeEnum::DISPLAY_CONTENT_SCALE_CHANGED:
+    return "DISPLAY_CONTENT_SCALE_CHANGED";
+  case EventTypeEnum::DISPLAY_USABLE_BOUNDS_CHANGED:
+    return "DISPLAY_USABLE_BOUNDS_CHANGED";
+  case EventTypeEnum::DISPLAY_FIRST:
+    return "DISPLAY_FIRST";
+  case EventTypeEnum::DISPLAY_LAST:
+    return "DISPLAY_LAST";
+  case EventTypeEnum::WINDOW_SHOWN:
+    return "WINDOW_SHOWN";
+  case EventTypeEnum::WINDOW_HIDDEN:
+    return "WINDOW_HIDDEN";
+  case EventTypeEnum::WINDOW_EXPOSED:
+    return "WINDOW_EXPOSED";
+  case EventTypeEnum::WINDOW_MOVED:
+    return "WINDOW_MOVED";
+  case EventTypeEnum::WINDOW_RESIZED:
+    return "WINDOW_RESIZED";
+  case EventTypeEnum::WINDOW_PIXEL_SIZE_CHANGED:
+    return "WINDOW_PIXEL_SIZE_CHANGED";
+  case EventTypeEnum::WINDOW_METAL_VIEW_RESIZED:
+    return "WINDOW_METAL_VIEW_RESIZED";
+  case EventTypeEnum::WINDOW_MINIMIZED:
+    return "WINDOW_MINIMIZED";
+  case EventTypeEnum::WINDOW_MAXIMIZED:
+    return "WINDOW_MAXIMIZED";
+  case EventTypeEnum::WINDOW_RESTORED:
+    return "WINDOW_RESTORED";
+  case EventTypeEnum::WINDOW_MOUSE_ENTER:
+    return "WINDOW_MOUSE_ENTER";
+  case EventTypeEnum::WINDOW_MOUSE_LEAVE:
+    return "WINDOW_MOUSE_LEAVE";
+  case EventTypeEnum::WINDOW_FOCUS_GAINED:
+    return "WINDOW_FOCUS_GAINED";
+  case EventTypeEnum::WINDOW_FOCUS_LOST:
+    return "WINDOW_FOCUS_LOST";
+  case EventTypeEnum::WINDOW_CLOSE_REQUESTED:
+    return "WINDOW_CLOSE_REQUESTED";
+  case EventTypeEnum::WINDOW_HIT_TEST:
+    return "WINDOW_HIT_TEST";
+  case EventTypeEnum::WINDOW_ICCPROF_CHANGED:
+    return "WINDOW_ICCPROF_CHANGED";
+  case EventTypeEnum::WINDOW_DISPLAY_CHANGED:
+    return "WINDOW_DISPLAY_CHANGED";
+  case EventTypeEnum::WINDOW_DISPLAY_SCALE_CHANGED:
+    return "WINDOW_DISPLAY_SCALE_CHANGED";
+  case EventTypeEnum::WINDOW_SAFE_AREA_CHANGED:
+    return "WINDOW_SAFE_AREA_CHANGED";
+  case EventTypeEnum::WINDOW_OCCLUDED:
+    return "WINDOW_OCCLUDED";
+  case EventTypeEnum::WINDOW_ENTER_FULLSCREEN:
+    return "WINDOW_ENTER_FULLSCREEN";
+  case EventTypeEnum::WINDOW_LEAVE_FULLSCREEN:
+    return "WINDOW_LEAVE_FULLSCREEN";
+  case EventTypeEnum::WINDOW_DESTROYED:
+    return "WINDOW_DESTROYED";
+  case EventTypeEnum::WINDOW_HDR_STATE_CHANGED:
+    return "WINDOW_HDR_STATE_CHANGED";
+  case EventTypeEnum::WINDOW_FIRST:
+    return "WINDOW_FIRST";
+  case EventTypeEnum::WINDOW_LAST:
+    return "WINDOW_LAST";
+
+  case EventTypeEnum::KEY_DOWN:
+    return "KEY_DOWN";
+  case EventTypeEnum::KEY_UP:
+    return "KEY_UP";
+  case EventTypeEnum::TEXT_EDITING:
+    return "TEXT_EDITING";
+  case EventTypeEnum::TEXT_INPUT:
+    return "TEXT_INPUT";
+  case EventTypeEnum::KEYMAP_CHANGED:
+    return "KEYMAP_CHANGED";
+  case EventTypeEnum::KEYBOARD_ADDED:
+    return "KEYBOARD_ADDED";
+  case EventTypeEnum::KEYBOARD_REMOVED:
+    return "KEYBOARD_REMOVED";
+  case EventTypeEnum::TEXT_EDITING_CANDIDATES:
+    return "TEXT_EDITING_CANDIDATES";
+  case EventTypeEnum::SCREEN_KEYBOARD_SHOWN:
+    return "SCREEN_KEYBOARD_SHOWN";
+  case EventTypeEnum::SCREEN_KEYBOARD_HIDDEN:
+    return "SCREEN_KEYBOARD_HIDDEN";
+
+  case EventTypeEnum::MOUSE_MOTION:
+    return "MOUSE_MOTION";
+  case EventTypeEnum::MOUSE_BUTTON_DOWN:
+    return "MOUSE_BUTTON_DOWN";
+  case EventTypeEnum::MOUSE_BUTTON_UP:
+    return "MOUSE_BUTTON_UP";
+  case EventTypeEnum::MOUSE_WHEEL:
+    return "MOUSE_WHEEL";
+  case EventTypeEnum::MOUSE_ADDED:
+    return "MOUSE_ADDED";
+  case EventTypeEnum::MOUSE_REMOVED:
+    return "MOUSE_REMOVED";
+
+  case EventTypeEnum::JOYSTICK_AXIS_MOTION:
+    return "JOYSTICK_AXIS_MOTION";
+  case EventTypeEnum::JOYSTICK_BALL_MOTION:
+    return "JOYSTICK_BALL_MOTION";
+  case EventTypeEnum::JOYSTICK_HAT_MOTION:
+    return "JOYSTICK_HAT_MOTION";
+  case EventTypeEnum::JOYSTICK_BUTTON_DOWN:
+    return "JOYSTICK_BUTTON_DOWN";
+  case EventTypeEnum::JOYSTICK_BUTTON_UP:
+    return "JOYSTICK_BUTTON_UP";
+  case EventTypeEnum::JOYSTICK_ADDED:
+    return "JOYSTICK_ADDED";
+  case EventTypeEnum::JOYSTICK_REMOVED:
+    return "JOYSTICK_REMOVED";
+  case EventTypeEnum::JOYSTICK_BATTERY_UPDATED:
+    return "JOYSTICK_BATTERY_UPDATED";
+  case EventTypeEnum::JOYSTICK_UPDATE_COMPLETE:
+    return "JOYSTICK_UPDATE_COMPLETE";
+
+  case EventTypeEnum::GAMEPAD_AXIS_MOTION:
+    return "GAMEPAD_AXIS_MOTION";
+  case EventTypeEnum::GAMEPAD_BUTTON_DOWN:
+    return "GAMEPAD_BUTTON_DOWN";
+  case EventTypeEnum::GAMEPAD_BUTTON_UP:
+    return "GAMEPAD_BUTTON_UP";
+  case EventTypeEnum::GAMEPAD_ADDED:
+    return "GAMEPAD_ADDED";
+  case EventTypeEnum::GAMEPAD_REMOVED:
+    return "GAMEPAD_REMOVED";
+  case EventTypeEnum::GAMEPAD_REMAPPED:
+    return "GAMEPAD_REMAPPED";
+  case EventTypeEnum::GAMEPAD_TOUCHPAD_DOWN:
+    return "GAMEPAD_TOUCHPAD_DOWN";
+  case EventTypeEnum::GAMEPAD_TOUCHPAD_MOTION:
+    return "GAMEPAD_TOUCHPAD_MOTION";
+  case EventTypeEnum::GAMEPAD_TOUCHPAD_UP:
+    return "GAMEPAD_TOUCHPAD_UP";
+  case EventTypeEnum::GAMEPAD_SENSOR_UPDATE:
+    return "GAMEPAD_SENSOR_UPDATE";
+  case EventTypeEnum::GAMEPAD_UPDATE_COMPLETE:
+    return "GAMEPAD_UPDATE_COMPLETE";
+  case EventTypeEnum::GAMEPAD_STEAM_HANDLE_UPDATED:
+    return "GAMEPAD_STEAM_HANDLE_UPDATED";
+
+  case EventTypeEnum::FINGER_DOWN:
+    return "FINGER_DOWN";
+  case EventTypeEnum::FINGER_UP:
+    return "FINGER_UP";
+  case EventTypeEnum::FINGER_MOTION:
+    return "FINGER_MOTION";
+  case EventTypeEnum::FINGER_CANCELED:
+    return "FINGER_CANCELED";
+
+  case EventTypeEnum::PINCH_BEGIN:
+    return "PINCH_BEGIN";
+  case EventTypeEnum::PINCH_UPDATE:
+    return "PINCH_UPDATE";
+  case EventTypeEnum::PINCH_END:
+    return "PINCH_END";
+
+  case EventTypeEnum::CLIPBOARD_UPDATE:
+    return "CLIPBOARD_UPDATE";
+
+  case EventTypeEnum::DROP_FILE:
+    return "DROP_FILE";
+  case EventTypeEnum::DROP_TEXT:
+    return "DROP_TEXT";
+  case EventTypeEnum::DROP_BEGIN:
+    return "DROP_BEGIN";
+  case EventTypeEnum::DROP_COMPLETE:
+    return "DROP_COMPLETE";
+  case EventTypeEnum::DROP_POSITION:
+    return "DROP_POSITION";
+
+  case EventTypeEnum::AUDIO_DEVICE_ADDED:
+    return "AUDIO_DEVICE_ADDED";
+  case EventTypeEnum::AUDIO_DEVICE_REMOVED:
+    return "AUDIO_DEVICE_REMOVED";
+  case EventTypeEnum::AUDIO_DEVICE_FORMAT_CHANGED:
+    return "AUDIO_DEVICE_FORMAT_CHANGED";
+
+  case EventTypeEnum::SENSOR_UPDATE:
+    return "SENSOR_UPDATE";
+
+  case EventTypeEnum::PEN_PROXIMITY_IN:
+    return "PEN_PROXIMITY_IN";
+  case EventTypeEnum::PEN_PROXIMITY_OUT:
+    return "PEN_PROXIMITY_OUT";
+  case EventTypeEnum::PEN_DOWN:
+    return "PEN_DOWN";
+  case EventTypeEnum::PEN_UP:
+    return "PEN_UP";
+  case EventTypeEnum::PEN_BUTTON_DOWN:
+    return "PEN_BUTTON_DOWN";
+  case EventTypeEnum::PEN_BUTTON_UP:
+    return "PEN_BUTTON_UP";
+  case EventTypeEnum::PEN_MOTION:
+    return "PEN_MOTION";
+  case EventTypeEnum::PEN_AXIS:
+    return "PEN_AXIS";
+
+  case EventTypeEnum::CAMERA_DEVICE_ADDED:
+    return "CAMERA_DEVICE_ADDED";
+  case EventTypeEnum::CAMERA_DEVICE_REMOVED:
+    return "CAMERA_DEVICE_REMOVED";
+  case EventTypeEnum::CAMERA_DEVICE_APPROVED:
+    return "CAMERA_DEVICE_APPROVED";
+  case EventTypeEnum::CAMERA_DEVICE_DENIED:
+    return "CAMERA_DEVICE_DENIED";
+
+  case EventTypeEnum::RENDER_TARGETS_RESET:
+    return "RENDER_TARGETS_RESET";
+  case EventTypeEnum::RENDER_DEVICE_RESET:
+    return "RENDER_DEVICE_RESET";
+  case EventTypeEnum::RENDER_DEVICE_LOST:
+    return "RENDER_DEVICE_LOST";
+
+  case EventTypeEnum::PRIVATE0:
+    return "PRIVATE0";
+  case EventTypeEnum::PRIVATE1:
+    return "PRIVATE1";
+  case EventTypeEnum::PRIVATE2:
+    return "PRIVATE2";
+  case EventTypeEnum::PRIVATE3:
+    return "PRIVATE3";
+
+  case EventTypeEnum::POLL_SENTINEL:
+    return "POLL_SENTINEL";
+
+  case EventTypeEnum::USER:
+    return "USER";
+
+  case EventTypeEnum::LAST:
+    return "LAST";
+  case EventTypeEnum::ENUM_PADDING:
+    return "ENUM_PADDING";
+  default:
+    return "Unknown";
+  }
 }
 
+static auto TranslateEventTypeToSDL(rona::EventTypeEnum type) -> SDL_EventType {
+  switch (type) {
+  case EventTypeEnum::FIRST:
+    return SDL_EVENT_FIRST;
+  case EventTypeEnum::QUIT:
+    return SDL_EVENT_QUIT;
+  case EventTypeEnum::TERMINATING:
+    return SDL_EVENT_TERMINATING;
+  case EventTypeEnum::LOW_MEMORY:
+    return SDL_EVENT_LOW_MEMORY;
+  case EventTypeEnum::WILL_ENTER_BACKGROUND:
+    return SDL_EVENT_WILL_ENTER_BACKGROUND;
+  case EventTypeEnum::DID_ENTER_BACKGROUND:
+    return SDL_EVENT_DID_ENTER_BACKGROUND;
+  case EventTypeEnum::WILL_ENTER_FOREGROUND:
+    return SDL_EVENT_WILL_ENTER_FOREGROUND;
+  case EventTypeEnum::DID_ENTER_FOREGROUND:
+    return SDL_EVENT_DID_ENTER_FOREGROUND;
+  case EventTypeEnum::LOCALE_CHANGED:
+    return SDL_EVENT_LOCALE_CHANGED;
+  case EventTypeEnum::SYSTEM_THEME_CHANGED:
+    return SDL_EVENT_SYSTEM_THEME_CHANGED;
+  case EventTypeEnum::DISPLAY_ORIENTATION:
+    return SDL_EVENT_DISPLAY_ORIENTATION;
+  case EventTypeEnum::DISPLAY_ADDED:
+    return SDL_EVENT_DISPLAY_ADDED;
+  case EventTypeEnum::DISPLAY_REMOVED:
+    return SDL_EVENT_DISPLAY_REMOVED;
+  case EventTypeEnum::DISPLAY_MOVED:
+    return SDL_EVENT_DISPLAY_MOVED;
+  case EventTypeEnum::DISPLAY_DESKTOP_MODE_CHANGED:
+    return SDL_EVENT_DISPLAY_DESKTOP_MODE_CHANGED;
+  case EventTypeEnum::DISPLAY_CURRENT_MODE_CHANGED:
+    return SDL_EVENT_DISPLAY_CURRENT_MODE_CHANGED;
+  case EventTypeEnum::DISPLAY_CONTENT_SCALE_CHANGED:
+    return SDL_EVENT_DISPLAY_CONTENT_SCALE_CHANGED;
+  case EventTypeEnum::DISPLAY_USABLE_BOUNDS_CHANGED:
+    return SDL_EVENT_DISPLAY_USABLE_BOUNDS_CHANGED;
+  case EventTypeEnum::DISPLAY_FIRST:
+    return SDL_EVENT_DISPLAY_FIRST;
+  case EventTypeEnum::DISPLAY_LAST:
+    return SDL_EVENT_DISPLAY_LAST;
+  case EventTypeEnum::WINDOW_SHOWN:
+    return SDL_EVENT_WINDOW_SHOWN;
+  case EventTypeEnum::WINDOW_HIDDEN:
+    return SDL_EVENT_WINDOW_HIDDEN;
+  case EventTypeEnum::WINDOW_EXPOSED:
+    return SDL_EVENT_WINDOW_EXPOSED;
+  case EventTypeEnum::WINDOW_MOVED:
+    return SDL_EVENT_WINDOW_MOVED;
+  case EventTypeEnum::WINDOW_RESIZED:
+    return SDL_EVENT_WINDOW_RESIZED;
+  case EventTypeEnum::WINDOW_PIXEL_SIZE_CHANGED:
+    return SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED;
+  case EventTypeEnum::WINDOW_METAL_VIEW_RESIZED:
+    return SDL_EVENT_WINDOW_METAL_VIEW_RESIZED;
+  case EventTypeEnum::WINDOW_MINIMIZED:
+    return SDL_EVENT_WINDOW_MINIMIZED;
+  case EventTypeEnum::WINDOW_MAXIMIZED:
+    return SDL_EVENT_WINDOW_MAXIMIZED;
+  case EventTypeEnum::WINDOW_RESTORED:
+    return SDL_EVENT_WINDOW_RESTORED;
+  case EventTypeEnum::WINDOW_MOUSE_ENTER:
+    return SDL_EVENT_WINDOW_MOUSE_ENTER;
+  case EventTypeEnum::WINDOW_MOUSE_LEAVE:
+    return SDL_EVENT_WINDOW_MOUSE_LEAVE;
+  case EventTypeEnum::WINDOW_FOCUS_GAINED:
+    return SDL_EVENT_WINDOW_FOCUS_GAINED;
+  case EventTypeEnum::WINDOW_FOCUS_LOST:
+    return SDL_EVENT_WINDOW_FOCUS_LOST;
+  case EventTypeEnum::WINDOW_CLOSE_REQUESTED:
+    return SDL_EVENT_WINDOW_CLOSE_REQUESTED;
+  case EventTypeEnum::WINDOW_HIT_TEST:
+    return SDL_EVENT_WINDOW_HIT_TEST;
+  case EventTypeEnum::WINDOW_ICCPROF_CHANGED:
+    return SDL_EVENT_WINDOW_ICCPROF_CHANGED;
+  case EventTypeEnum::WINDOW_DISPLAY_CHANGED:
+    return SDL_EVENT_WINDOW_DISPLAY_CHANGED;
+  case EventTypeEnum::WINDOW_DISPLAY_SCALE_CHANGED:
+    return SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED;
+  case EventTypeEnum::WINDOW_SAFE_AREA_CHANGED:
+    return SDL_EVENT_WINDOW_SAFE_AREA_CHANGED;
+  case EventTypeEnum::WINDOW_OCCLUDED:
+    return SDL_EVENT_WINDOW_OCCLUDED;
+  case EventTypeEnum::WINDOW_ENTER_FULLSCREEN:
+    return SDL_EVENT_WINDOW_ENTER_FULLSCREEN;
+  case EventTypeEnum::WINDOW_LEAVE_FULLSCREEN:
+    return SDL_EVENT_WINDOW_LEAVE_FULLSCREEN;
+  case EventTypeEnum::WINDOW_DESTROYED:
+    return SDL_EVENT_WINDOW_DESTROYED;
+  case EventTypeEnum::WINDOW_HDR_STATE_CHANGED:
+    return SDL_EVENT_WINDOW_HDR_STATE_CHANGED;
+  case EventTypeEnum::WINDOW_FIRST:
+    return SDL_EVENT_WINDOW_FIRST;
+  case EventTypeEnum::WINDOW_LAST:
+    return SDL_EVENT_WINDOW_LAST;
+
+  case EventTypeEnum::KEY_DOWN:
+    return SDL_EVENT_KEY_DOWN;
+  case EventTypeEnum::KEY_UP:
+    return SDL_EVENT_KEY_UP;
+  case EventTypeEnum::TEXT_EDITING:
+    return SDL_EVENT_TEXT_EDITING;
+  case EventTypeEnum::TEXT_INPUT:
+    return SDL_EVENT_TEXT_INPUT;
+  case EventTypeEnum::KEYMAP_CHANGED:
+    return SDL_EVENT_KEYMAP_CHANGED;
+  case EventTypeEnum::KEYBOARD_ADDED:
+    return SDL_EVENT_KEYBOARD_ADDED;
+  case EventTypeEnum::KEYBOARD_REMOVED:
+    return SDL_EVENT_KEYBOARD_REMOVED;
+  case EventTypeEnum::TEXT_EDITING_CANDIDATES:
+    return SDL_EVENT_TEXT_EDITING_CANDIDATES;
+  case EventTypeEnum::SCREEN_KEYBOARD_SHOWN:
+    return SDL_EVENT_SCREEN_KEYBOARD_SHOWN;
+  case EventTypeEnum::SCREEN_KEYBOARD_HIDDEN:
+    return SDL_EVENT_SCREEN_KEYBOARD_HIDDEN;
+
+  case EventTypeEnum::MOUSE_MOTION:
+    return SDL_EVENT_MOUSE_MOTION;
+  case EventTypeEnum::MOUSE_BUTTON_DOWN:
+    return SDL_EVENT_MOUSE_BUTTON_DOWN;
+  case EventTypeEnum::MOUSE_BUTTON_UP:
+    return SDL_EVENT_MOUSE_BUTTON_UP;
+  case EventTypeEnum::MOUSE_WHEEL:
+    return SDL_EVENT_MOUSE_WHEEL;
+  case EventTypeEnum::MOUSE_ADDED:
+    return SDL_EVENT_MOUSE_ADDED;
+  case EventTypeEnum::MOUSE_REMOVED:
+    return SDL_EVENT_MOUSE_REMOVED;
+
+  case EventTypeEnum::JOYSTICK_AXIS_MOTION:
+    return SDL_EVENT_JOYSTICK_AXIS_MOTION;
+  case EventTypeEnum::JOYSTICK_BALL_MOTION:
+    return SDL_EVENT_JOYSTICK_BALL_MOTION;
+  case EventTypeEnum::JOYSTICK_HAT_MOTION:
+    return SDL_EVENT_JOYSTICK_HAT_MOTION;
+  case EventTypeEnum::JOYSTICK_BUTTON_DOWN:
+    return SDL_EVENT_JOYSTICK_BUTTON_DOWN;
+  case EventTypeEnum::JOYSTICK_BUTTON_UP:
+    return SDL_EVENT_JOYSTICK_BUTTON_UP;
+  case EventTypeEnum::JOYSTICK_ADDED:
+    return SDL_EVENT_JOYSTICK_ADDED;
+  case EventTypeEnum::JOYSTICK_REMOVED:
+    return SDL_EVENT_JOYSTICK_REMOVED;
+  case EventTypeEnum::JOYSTICK_BATTERY_UPDATED:
+    return SDL_EVENT_JOYSTICK_BATTERY_UPDATED;
+  case EventTypeEnum::JOYSTICK_UPDATE_COMPLETE:
+    return SDL_EVENT_JOYSTICK_UPDATE_COMPLETE;
+
+  case EventTypeEnum::GAMEPAD_AXIS_MOTION:
+    return SDL_EVENT_GAMEPAD_AXIS_MOTION;
+  case EventTypeEnum::GAMEPAD_BUTTON_DOWN:
+    return SDL_EVENT_GAMEPAD_BUTTON_DOWN;
+  case EventTypeEnum::GAMEPAD_BUTTON_UP:
+    return SDL_EVENT_GAMEPAD_BUTTON_UP;
+  case EventTypeEnum::GAMEPAD_ADDED:
+    return SDL_EVENT_GAMEPAD_ADDED;
+  case EventTypeEnum::GAMEPAD_REMOVED:
+    return SDL_EVENT_GAMEPAD_REMOVED;
+  case EventTypeEnum::GAMEPAD_REMAPPED:
+    return SDL_EVENT_GAMEPAD_REMAPPED;
+  case EventTypeEnum::GAMEPAD_TOUCHPAD_DOWN:
+    return SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN;
+  case EventTypeEnum::GAMEPAD_TOUCHPAD_MOTION:
+    return SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION;
+  case EventTypeEnum::GAMEPAD_TOUCHPAD_UP:
+    return SDL_EVENT_GAMEPAD_TOUCHPAD_UP;
+  case EventTypeEnum::GAMEPAD_SENSOR_UPDATE:
+    return SDL_EVENT_GAMEPAD_SENSOR_UPDATE;
+  case EventTypeEnum::GAMEPAD_UPDATE_COMPLETE:
+    return SDL_EVENT_GAMEPAD_UPDATE_COMPLETE;
+  case EventTypeEnum::GAMEPAD_STEAM_HANDLE_UPDATED:
+    return SDL_EVENT_GAMEPAD_STEAM_HANDLE_UPDATED;
+
+  case EventTypeEnum::FINGER_DOWN:
+    return SDL_EVENT_FINGER_DOWN;
+  case EventTypeEnum::FINGER_UP:
+    return SDL_EVENT_FINGER_UP;
+  case EventTypeEnum::FINGER_MOTION:
+    return SDL_EVENT_FINGER_MOTION;
+  case EventTypeEnum::FINGER_CANCELED:
+    return SDL_EVENT_FINGER_CANCELED;
+
+  case EventTypeEnum::PINCH_BEGIN:
+    return SDL_EVENT_PINCH_BEGIN;
+  case EventTypeEnum::PINCH_UPDATE:
+    return SDL_EVENT_PINCH_UPDATE;
+  case EventTypeEnum::PINCH_END:
+    return SDL_EVENT_PINCH_END;
+
+  case EventTypeEnum::CLIPBOARD_UPDATE:
+    return SDL_EVENT_CLIPBOARD_UPDATE;
+
+  case EventTypeEnum::DROP_FILE:
+    return SDL_EVENT_DROP_FILE;
+  case EventTypeEnum::DROP_TEXT:
+    return SDL_EVENT_DROP_TEXT;
+  case EventTypeEnum::DROP_BEGIN:
+    return SDL_EVENT_DROP_BEGIN;
+  case EventTypeEnum::DROP_COMPLETE:
+    return SDL_EVENT_DROP_COMPLETE;
+  case EventTypeEnum::DROP_POSITION:
+    return SDL_EVENT_DROP_POSITION;
+
+  case EventTypeEnum::AUDIO_DEVICE_ADDED:
+    return SDL_EVENT_AUDIO_DEVICE_ADDED;
+  case EventTypeEnum::AUDIO_DEVICE_REMOVED:
+    return SDL_EVENT_AUDIO_DEVICE_REMOVED;
+  case EventTypeEnum::AUDIO_DEVICE_FORMAT_CHANGED:
+    return SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED;
+
+  case EventTypeEnum::SENSOR_UPDATE:
+    return SDL_EVENT_SENSOR_UPDATE;
+
+  case EventTypeEnum::PEN_PROXIMITY_IN:
+    return SDL_EVENT_PEN_PROXIMITY_IN;
+  case EventTypeEnum::PEN_PROXIMITY_OUT:
+    return SDL_EVENT_PEN_PROXIMITY_OUT;
+  case EventTypeEnum::PEN_DOWN:
+    return SDL_EVENT_PEN_DOWN;
+  case EventTypeEnum::PEN_UP:
+    return SDL_EVENT_PEN_UP;
+  case EventTypeEnum::PEN_BUTTON_DOWN:
+    return SDL_EVENT_PEN_BUTTON_DOWN;
+  case EventTypeEnum::PEN_BUTTON_UP:
+    return SDL_EVENT_PEN_BUTTON_UP;
+  case EventTypeEnum::PEN_MOTION:
+    return SDL_EVENT_PEN_MOTION;
+  case EventTypeEnum::PEN_AXIS:
+    return SDL_EVENT_PEN_AXIS;
+
+  case EventTypeEnum::CAMERA_DEVICE_ADDED:
+    return SDL_EVENT_CAMERA_DEVICE_ADDED;
+  case EventTypeEnum::CAMERA_DEVICE_REMOVED:
+    return SDL_EVENT_CAMERA_DEVICE_REMOVED;
+  case EventTypeEnum::CAMERA_DEVICE_APPROVED:
+    return SDL_EVENT_CAMERA_DEVICE_APPROVED;
+  case EventTypeEnum::CAMERA_DEVICE_DENIED:
+    return SDL_EVENT_CAMERA_DEVICE_DENIED;
+
+  case EventTypeEnum::RENDER_TARGETS_RESET:
+    return SDL_EVENT_RENDER_TARGETS_RESET;
+  case EventTypeEnum::RENDER_DEVICE_RESET:
+    return SDL_EVENT_RENDER_DEVICE_RESET;
+  case EventTypeEnum::RENDER_DEVICE_LOST:
+    return SDL_EVENT_RENDER_DEVICE_LOST;
+
+  case EventTypeEnum::PRIVATE0:
+    return SDL_EVENT_PRIVATE0;
+  case EventTypeEnum::PRIVATE1:
+    return SDL_EVENT_PRIVATE1;
+  case EventTypeEnum::PRIVATE2:
+    return SDL_EVENT_PRIVATE2;
+  case EventTypeEnum::PRIVATE3:
+    return SDL_EVENT_PRIVATE3;
+
+  case EventTypeEnum::POLL_SENTINEL:
+    return SDL_EVENT_POLL_SENTINEL;
+
+  case EventTypeEnum::USER:
+    return SDL_EVENT_USER;
+
+  case EventTypeEnum::LAST:
+    return SDL_EVENT_LAST;
+  case EventTypeEnum::ENUM_PADDING:
+    return SDL_EVENT_ENUM_PADDING;
+  default:
+    return SDL_EVENT_FIRST;
+  }
+}
+static auto TranslateEventTypeToRona(SDL_EventType type) -> EventTypeEnum {
+  switch (type) {
+  case SDL_EVENT_FIRST:
+    return EventTypeEnum::FIRST;
+  case SDL_EVENT_QUIT:
+    return EventTypeEnum::QUIT;
+  case SDL_EVENT_TERMINATING:
+    return EventTypeEnum::TERMINATING;
+  case SDL_EVENT_LOW_MEMORY:
+    return EventTypeEnum::LOW_MEMORY;
+  case SDL_EVENT_WILL_ENTER_BACKGROUND:
+    return EventTypeEnum::WILL_ENTER_BACKGROUND;
+  case SDL_EVENT_DID_ENTER_BACKGROUND:
+    return EventTypeEnum::DID_ENTER_BACKGROUND;
+  case SDL_EVENT_WILL_ENTER_FOREGROUND:
+    return EventTypeEnum::WILL_ENTER_FOREGROUND;
+  case SDL_EVENT_DID_ENTER_FOREGROUND:
+    return EventTypeEnum::DID_ENTER_FOREGROUND;
+  case SDL_EVENT_LOCALE_CHANGED:
+    return EventTypeEnum::LOCALE_CHANGED;
+  case SDL_EVENT_SYSTEM_THEME_CHANGED:
+    return EventTypeEnum::SYSTEM_THEME_CHANGED;
+  case SDL_EVENT_DISPLAY_ORIENTATION:
+    return EventTypeEnum::DISPLAY_ORIENTATION;
+  case SDL_EVENT_DISPLAY_ADDED:
+    return EventTypeEnum::DISPLAY_ADDED;
+  case SDL_EVENT_DISPLAY_REMOVED:
+    return EventTypeEnum::DISPLAY_REMOVED;
+  case SDL_EVENT_DISPLAY_MOVED:
+    return EventTypeEnum::DISPLAY_MOVED;
+  case SDL_EVENT_DISPLAY_DESKTOP_MODE_CHANGED:
+    return EventTypeEnum::DISPLAY_DESKTOP_MODE_CHANGED;
+  case SDL_EVENT_DISPLAY_CURRENT_MODE_CHANGED:
+    return EventTypeEnum::DISPLAY_CURRENT_MODE_CHANGED;
+  case SDL_EVENT_DISPLAY_CONTENT_SCALE_CHANGED:
+    return EventTypeEnum::DISPLAY_CONTENT_SCALE_CHANGED;
+  case SDL_EVENT_DISPLAY_USABLE_BOUNDS_CHANGED:
+    return EventTypeEnum::DISPLAY_USABLE_BOUNDS_CHANGED;
+  case SDL_EVENT_WINDOW_SHOWN:
+    return EventTypeEnum::WINDOW_SHOWN;
+  case SDL_EVENT_WINDOW_HIDDEN:
+    return EventTypeEnum::WINDOW_HIDDEN;
+  case SDL_EVENT_WINDOW_EXPOSED:
+    return EventTypeEnum::WINDOW_EXPOSED;
+  case SDL_EVENT_WINDOW_MOVED:
+    return EventTypeEnum::WINDOW_MOVED;
+  case SDL_EVENT_WINDOW_RESIZED:
+    return EventTypeEnum::WINDOW_RESIZED;
+  case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
+    return EventTypeEnum::WINDOW_PIXEL_SIZE_CHANGED;
+  case SDL_EVENT_WINDOW_METAL_VIEW_RESIZED:
+    return EventTypeEnum::WINDOW_METAL_VIEW_RESIZED;
+  case SDL_EVENT_WINDOW_MINIMIZED:
+    return EventTypeEnum::WINDOW_MINIMIZED;
+  case SDL_EVENT_WINDOW_MAXIMIZED:
+    return EventTypeEnum::WINDOW_MAXIMIZED;
+  case SDL_EVENT_WINDOW_RESTORED:
+    return EventTypeEnum::WINDOW_RESTORED;
+  case SDL_EVENT_WINDOW_MOUSE_ENTER:
+    return EventTypeEnum::WINDOW_MOUSE_ENTER;
+  case SDL_EVENT_WINDOW_MOUSE_LEAVE:
+    return EventTypeEnum::WINDOW_MOUSE_LEAVE;
+  case SDL_EVENT_WINDOW_FOCUS_GAINED:
+    return EventTypeEnum::WINDOW_FOCUS_GAINED;
+  case SDL_EVENT_WINDOW_FOCUS_LOST:
+    return EventTypeEnum::WINDOW_FOCUS_LOST;
+  case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
+    return EventTypeEnum::WINDOW_CLOSE_REQUESTED;
+  case SDL_EVENT_WINDOW_HIT_TEST:
+    return EventTypeEnum::WINDOW_HIT_TEST;
+  case SDL_EVENT_WINDOW_ICCPROF_CHANGED:
+    return EventTypeEnum::WINDOW_ICCPROF_CHANGED;
+  case SDL_EVENT_WINDOW_DISPLAY_CHANGED:
+    return EventTypeEnum::WINDOW_DISPLAY_CHANGED;
+  case SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED:
+    return EventTypeEnum::WINDOW_DISPLAY_SCALE_CHANGED;
+  case SDL_EVENT_WINDOW_SAFE_AREA_CHANGED:
+    return EventTypeEnum::WINDOW_SAFE_AREA_CHANGED;
+  case SDL_EVENT_WINDOW_OCCLUDED:
+    return EventTypeEnum::WINDOW_OCCLUDED;
+  case SDL_EVENT_WINDOW_ENTER_FULLSCREEN:
+    return EventTypeEnum::WINDOW_ENTER_FULLSCREEN;
+  case SDL_EVENT_WINDOW_LEAVE_FULLSCREEN:
+    return EventTypeEnum::WINDOW_LEAVE_FULLSCREEN;
+  case SDL_EVENT_WINDOW_DESTROYED:
+    return EventTypeEnum::WINDOW_DESTROYED;
+  case SDL_EVENT_WINDOW_HDR_STATE_CHANGED:
+    return EventTypeEnum::WINDOW_HDR_STATE_CHANGED;
+
+  case SDL_EVENT_KEY_DOWN:
+    return EventTypeEnum::KEY_DOWN;
+  case SDL_EVENT_KEY_UP:
+    return EventTypeEnum::KEY_UP;
+  case SDL_EVENT_TEXT_EDITING:
+    return EventTypeEnum::TEXT_EDITING;
+  case SDL_EVENT_TEXT_INPUT:
+    return EventTypeEnum::TEXT_INPUT;
+  case SDL_EVENT_KEYMAP_CHANGED:
+    return EventTypeEnum::KEYMAP_CHANGED;
+  case SDL_EVENT_KEYBOARD_ADDED:
+    return EventTypeEnum::KEYBOARD_ADDED;
+  case SDL_EVENT_KEYBOARD_REMOVED:
+    return EventTypeEnum::KEYBOARD_REMOVED;
+  case SDL_EVENT_TEXT_EDITING_CANDIDATES:
+    return EventTypeEnum::TEXT_EDITING_CANDIDATES;
+  case SDL_EVENT_SCREEN_KEYBOARD_SHOWN:
+    return EventTypeEnum::SCREEN_KEYBOARD_SHOWN;
+  case SDL_EVENT_SCREEN_KEYBOARD_HIDDEN:
+    return EventTypeEnum::SCREEN_KEYBOARD_HIDDEN;
+
+  case SDL_EVENT_MOUSE_MOTION:
+    return EventTypeEnum::MOUSE_MOTION;
+  case SDL_EVENT_MOUSE_BUTTON_DOWN:
+    return EventTypeEnum::MOUSE_BUTTON_DOWN;
+  case SDL_EVENT_MOUSE_BUTTON_UP:
+    return EventTypeEnum::MOUSE_BUTTON_UP;
+  case SDL_EVENT_MOUSE_WHEEL:
+    return EventTypeEnum::MOUSE_WHEEL;
+  case SDL_EVENT_MOUSE_ADDED:
+    return EventTypeEnum::MOUSE_ADDED;
+  case SDL_EVENT_MOUSE_REMOVED:
+    return EventTypeEnum::MOUSE_REMOVED;
+
+  case SDL_EVENT_JOYSTICK_AXIS_MOTION:
+    return EventTypeEnum::JOYSTICK_AXIS_MOTION;
+  case SDL_EVENT_JOYSTICK_BALL_MOTION:
+    return EventTypeEnum::JOYSTICK_BALL_MOTION;
+  case SDL_EVENT_JOYSTICK_HAT_MOTION:
+    return EventTypeEnum::JOYSTICK_HAT_MOTION;
+  case SDL_EVENT_JOYSTICK_BUTTON_DOWN:
+    return EventTypeEnum::JOYSTICK_BUTTON_DOWN;
+  case SDL_EVENT_JOYSTICK_BUTTON_UP:
+    return EventTypeEnum::JOYSTICK_BUTTON_UP;
+  case SDL_EVENT_JOYSTICK_ADDED:
+    return EventTypeEnum::JOYSTICK_ADDED;
+  case SDL_EVENT_JOYSTICK_REMOVED:
+    return EventTypeEnum::JOYSTICK_REMOVED;
+  case SDL_EVENT_JOYSTICK_BATTERY_UPDATED:
+    return EventTypeEnum::JOYSTICK_BATTERY_UPDATED;
+  case SDL_EVENT_JOYSTICK_UPDATE_COMPLETE:
+    return EventTypeEnum::JOYSTICK_UPDATE_COMPLETE;
+
+  case SDL_EVENT_GAMEPAD_AXIS_MOTION:
+    return EventTypeEnum::GAMEPAD_AXIS_MOTION;
+  case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+    return EventTypeEnum::GAMEPAD_BUTTON_DOWN;
+  case SDL_EVENT_GAMEPAD_BUTTON_UP:
+    return EventTypeEnum::GAMEPAD_BUTTON_UP;
+  case SDL_EVENT_GAMEPAD_ADDED:
+    return EventTypeEnum::GAMEPAD_ADDED;
+  case SDL_EVENT_GAMEPAD_REMOVED:
+    return EventTypeEnum::GAMEPAD_REMOVED;
+  case SDL_EVENT_GAMEPAD_REMAPPED:
+    return EventTypeEnum::GAMEPAD_REMAPPED;
+  case SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN:
+    return EventTypeEnum::GAMEPAD_TOUCHPAD_DOWN;
+  case SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION:
+    return EventTypeEnum::GAMEPAD_TOUCHPAD_MOTION;
+  case SDL_EVENT_GAMEPAD_TOUCHPAD_UP:
+    return EventTypeEnum::GAMEPAD_TOUCHPAD_UP;
+  case SDL_EVENT_GAMEPAD_SENSOR_UPDATE:
+    return EventTypeEnum::GAMEPAD_SENSOR_UPDATE;
+  case SDL_EVENT_GAMEPAD_UPDATE_COMPLETE:
+    return EventTypeEnum::GAMEPAD_UPDATE_COMPLETE;
+  case SDL_EVENT_GAMEPAD_STEAM_HANDLE_UPDATED:
+    return EventTypeEnum::GAMEPAD_STEAM_HANDLE_UPDATED;
+
+  case SDL_EVENT_FINGER_DOWN:
+    return EventTypeEnum::FINGER_DOWN;
+  case SDL_EVENT_FINGER_UP:
+    return EventTypeEnum::FINGER_UP;
+  case SDL_EVENT_FINGER_MOTION:
+    return EventTypeEnum::FINGER_MOTION;
+  case SDL_EVENT_FINGER_CANCELED:
+    return EventTypeEnum::FINGER_CANCELED;
+
+  case SDL_EVENT_PINCH_BEGIN:
+    return EventTypeEnum::PINCH_BEGIN;
+  case SDL_EVENT_PINCH_UPDATE:
+    return EventTypeEnum::PINCH_UPDATE;
+  case SDL_EVENT_PINCH_END:
+    return EventTypeEnum::PINCH_END;
+
+  case SDL_EVENT_CLIPBOARD_UPDATE:
+    return EventTypeEnum::CLIPBOARD_UPDATE;
+
+  case SDL_EVENT_DROP_FILE:
+    return EventTypeEnum::DROP_FILE;
+  case SDL_EVENT_DROP_TEXT:
+    return EventTypeEnum::DROP_TEXT;
+  case SDL_EVENT_DROP_BEGIN:
+    return EventTypeEnum::DROP_BEGIN;
+  case SDL_EVENT_DROP_COMPLETE:
+    return EventTypeEnum::DROP_COMPLETE;
+  case SDL_EVENT_DROP_POSITION:
+    return EventTypeEnum::DROP_POSITION;
+
+  case SDL_EVENT_AUDIO_DEVICE_ADDED:
+    return EventTypeEnum::AUDIO_DEVICE_ADDED;
+  case SDL_EVENT_AUDIO_DEVICE_REMOVED:
+    return EventTypeEnum::AUDIO_DEVICE_REMOVED;
+  case SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED:
+    return EventTypeEnum::AUDIO_DEVICE_FORMAT_CHANGED;
+
+  case SDL_EVENT_SENSOR_UPDATE:
+    return EventTypeEnum::SENSOR_UPDATE;
+
+  case SDL_EVENT_PEN_PROXIMITY_IN:
+    return EventTypeEnum::PEN_PROXIMITY_IN;
+  case SDL_EVENT_PEN_PROXIMITY_OUT:
+    return EventTypeEnum::PEN_PROXIMITY_OUT;
+  case SDL_EVENT_PEN_DOWN:
+    return EventTypeEnum::PEN_DOWN;
+  case SDL_EVENT_PEN_UP:
+    return EventTypeEnum::PEN_UP;
+  case SDL_EVENT_PEN_BUTTON_DOWN:
+    return EventTypeEnum::PEN_BUTTON_DOWN;
+  case SDL_EVENT_PEN_BUTTON_UP:
+    return EventTypeEnum::PEN_BUTTON_UP;
+  case SDL_EVENT_PEN_MOTION:
+    return EventTypeEnum::PEN_MOTION;
+  case SDL_EVENT_PEN_AXIS:
+    return EventTypeEnum::PEN_AXIS;
+
+  case SDL_EVENT_CAMERA_DEVICE_ADDED:
+    return EventTypeEnum::CAMERA_DEVICE_ADDED;
+  case SDL_EVENT_CAMERA_DEVICE_REMOVED:
+    return EventTypeEnum::CAMERA_DEVICE_REMOVED;
+  case SDL_EVENT_CAMERA_DEVICE_APPROVED:
+    return EventTypeEnum::CAMERA_DEVICE_APPROVED;
+  case SDL_EVENT_CAMERA_DEVICE_DENIED:
+    return EventTypeEnum::CAMERA_DEVICE_DENIED;
+
+  case SDL_EVENT_RENDER_TARGETS_RESET:
+    return EventTypeEnum::RENDER_TARGETS_RESET;
+  case SDL_EVENT_RENDER_DEVICE_RESET:
+    return EventTypeEnum::RENDER_DEVICE_RESET;
+  case SDL_EVENT_RENDER_DEVICE_LOST:
+    return EventTypeEnum::RENDER_DEVICE_LOST;
+
+  case SDL_EVENT_PRIVATE0:
+    return EventTypeEnum::PRIVATE0;
+  case SDL_EVENT_PRIVATE1:
+    return EventTypeEnum::PRIVATE1;
+  case SDL_EVENT_PRIVATE2:
+    return EventTypeEnum::PRIVATE2;
+  case SDL_EVENT_PRIVATE3:
+    return EventTypeEnum::PRIVATE3;
+
+  case SDL_EVENT_POLL_SENTINEL:
+    return EventTypeEnum::POLL_SENTINEL;
+
+  case SDL_EVENT_USER:
+    return EventTypeEnum::USER;
+
+  case SDL_EVENT_LAST:
+    return EventTypeEnum::LAST;
+  case SDL_EVENT_ENUM_PADDING:
+    return EventTypeEnum::ENUM_PADDING;
+  default:
+    return EventTypeEnum::FIRST;
+  }
+}
 
 static auto TranslateKeyToSDLK(rona::Key key) -> SDL_Keycode {
   switch (key) {
@@ -549,11 +1380,11 @@ static auto TranslateKeyToSDLK(rona::Key key) -> SDL_Keycode {
   case Key::RHYPER:
     return SDLK_RHYPER;
   default:
-    Key::UNKNOWN;
+    return SDLK_UNKNOWN;
   }
 }
 
-static auto TranslateSDLKToKey(SDL_Keycode keycode) -> Key {
+static auto TranslateKeyToRona(SDL_Keycode keycode) -> Key {
   switch (keycode) {
   case SDLK_UNKNOWN:
     return Key::UNKNOWN;
@@ -1073,6 +1904,5 @@ static auto TranslateSDLKToKey(SDL_Keycode keycode) -> Key {
     return Key::UNKNOWN;
   }
 }
-
 
 } // namespace rona

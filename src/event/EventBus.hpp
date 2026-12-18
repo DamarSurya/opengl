@@ -23,6 +23,10 @@ public:
   template <typename T>
     requires std::is_base_of_v<EventInterface, T>
   static auto Remove(std::shared_ptr<EventListener<T>> listener) -> bool;
+  template <typename T>
+    requires std::is_base_of_v<EventInterface, T>
+  static auto Remove(EventListener<T>& listener) -> bool;
+  
 
 
 private:
@@ -33,3 +37,5 @@ private:
   
 };
 } // namespace rona
+#include "EventBus.inl"
+#include "EventListener.inl"

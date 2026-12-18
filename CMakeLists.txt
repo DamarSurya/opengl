@@ -1,9 +1,8 @@
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.23)
 project(main)
 
 set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_COMPILER clang++)
-set(CMAKE_C_COMPILER clang)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 
@@ -54,7 +53,6 @@ target_sources(EngineLibrary
   ./src/context/Context.hpp
 
   ./src/event/EventManager.hpp
-  ./src/event/Event.hpp
   ./src/event/EventInterface.hpp
   ./src/event/KeyEvent.hpp
 

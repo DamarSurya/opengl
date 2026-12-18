@@ -10,9 +10,12 @@ enum class Keymod : ui32;
 
 class KeyEvent : public EventInterface {
 public:
-  Key key;
-  Keymod mod;
-  Keystate state;
+  Key key{};
+  Keymod mod{};
+  Keystate state{};
+
+  KeyEvent() = default;
+  KeyEvent(Key p_key, Keymod p_mod, Keystate p_state) : key(p_key), mod(p_mod), state(p_state) {}
 };
 
 }; // namespace rona
