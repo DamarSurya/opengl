@@ -31,7 +31,6 @@ auto main(int argc, char** argv) -> int {
     rona::ShaderProgram shader;
     shader.LoadFromDir("res/shaders/trig");
  
-    throw rona::Exception("Violating contracts: Heap-use-after-free.");
     engine.Run();
 
 

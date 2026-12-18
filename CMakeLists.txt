@@ -52,9 +52,11 @@ target_sources(EngineLibrary
   ./src/core/Window.hpp
   ./src/context/Context.hpp
 
+  ./src/event/Event.hpp
   ./src/event/EventManager.hpp
   ./src/event/EventInterface.hpp
   ./src/event/KeyEvent.hpp
+  ./src/event/EventType.hpp
 
   ./src/graphics/ShaderProgram.hpp
 
