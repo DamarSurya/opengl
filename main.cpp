@@ -3,7 +3,11 @@
 #include "event/Event.hpp"
 
 #include "error/Exception.hpp"
-#include "graphics/ShaderProgram.hpp"
+
+dox
+void foo(int param1) {
+
+}
 
 auto main(int argc, char** argv) -> int {
   rona::Logger::SetLevel(rona::Logger::debug);

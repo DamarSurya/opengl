@@ -10,6 +10,10 @@ public:
   EventTypeEnum type{};
 
   EventType() = default;
+  EventType(const EventType&) = default;
+  EventType(EventType&&) = default;
+  EventType& operator=(const EventType&) = default;
+  EventType& operator=(EventType&&) = default;
   EventType(EventTypeEnum p_type) : type(p_type) {}
 };
 
