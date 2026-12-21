@@ -1,0 +1,2 @@
+/usr/sbin/ar qc libEngineLibrary.a CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o
+/usr/sbin/ranlib libEngineLibrary.a

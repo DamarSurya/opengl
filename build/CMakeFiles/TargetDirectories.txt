@@ -1,0 +1,4 @@
+/home/user/projects/opengl/build/CMakeFiles/EngineLibrary.dir
+/home/user/projects/opengl/build/CMakeFiles/main.dir
+/home/user/projects/opengl/build/CMakeFiles/edit_cache.dir
+/home/user/projects/opengl/build/CMakeFiles/rebuild_cache.dir

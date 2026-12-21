@@ -1,0 +1,26 @@
+[
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src  -o CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o -c /home/user/projects/opengl/src/Engine.cpp",
+  "file": "/home/user/projects/opengl/src/Engine.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/cc  -I/home/user/projects/opengl/./src  -o CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o -c /home/user/projects/opengl/src/glad/glad.c",
+  "file": "/home/user/projects/opengl/src/glad/glad.c",
+  "output": "CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src  -o CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o -c /home/user/projects/opengl/src/core/Window.cpp",
+  "file": "/home/user/projects/opengl/src/core/Window.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src  -o CMakeFiles/main.dir/main.cpp.o -c /home/user/projects/opengl/main.cpp",
+  "file": "/home/user/projects/opengl/main.cpp",
+  "output": "CMakeFiles/main.dir/main.cpp.o"
+}
+]
