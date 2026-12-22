@@ -1,0 +1,24 @@
+#pragma once
+#include "types/Types.hpp"
+#include "glad/glad.h"
+
+namespace rona {
+class GLBuffer {
+public:
+  ui32 id{0};
+
+  GLBuffer() = default;
+  ~GLBuffer();
+  auto Delete() noexcept -> void;
+
+  auto Bind(::GLenum target) const noexcept -> void;
+  auto BufferData(::GLenum target, std::size_t size, const void* data, ::GLenum usage) const noexcept -> void;
+  auto BufferSubData(::GLenum target, std::size_t offset, std::size_t size, const void* data) const noexcept -> void;
+  auto IsValid() const noexcept -> bool;
+
+  GLBuffer(const GLBuffer& ) = delete;
+  auto operator=(const GLBuffer& ) -> GLBuffer& = delete;
+  GLBuffer(GLBuffer&& rhs);
+  auto operator=(GLBuffer&& rhs) -> GLBuffer&;
+};
+}

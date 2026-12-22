@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/user/projects/opengl/./src
 
-CXX_FLAGS = 
+CXX_FLAGS = -Wall -Wextra
 

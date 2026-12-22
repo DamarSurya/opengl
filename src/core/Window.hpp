@@ -14,6 +14,7 @@ public:
 
   ~Window();
   auto Destroy() -> void;
+  auto SetSwapInterval(int interval) const noexcept -> void;
   
   auto GetHandle() const noexcept -> void*;
   auto Title() const noexcept -> std::string;

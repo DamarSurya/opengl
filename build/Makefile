@@ -246,6 +246,174 @@ src/glad/glad.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/glad/glad.c.s
 .PHONY : src/glad/glad.c.s
 
+src/graphics/GLBuffer.o: src/graphics/GLBuffer.cpp.o
+.PHONY : src/graphics/GLBuffer.o
+
+# target to build an object file
+src/graphics/GLBuffer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o
+.PHONY : src/graphics/GLBuffer.cpp.o
+
+src/graphics/GLBuffer.i: src/graphics/GLBuffer.cpp.i
+.PHONY : src/graphics/GLBuffer.i
+
+# target to preprocess a source file
+src/graphics/GLBuffer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.i
+.PHONY : src/graphics/GLBuffer.cpp.i
+
+src/graphics/GLBuffer.s: src/graphics/GLBuffer.cpp.s
+.PHONY : src/graphics/GLBuffer.s
+
+# target to generate assembly for a file
+src/graphics/GLBuffer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.s
+.PHONY : src/graphics/GLBuffer.cpp.s
+
+src/graphics/GLProgram.o: src/graphics/GLProgram.cpp.o
+.PHONY : src/graphics/GLProgram.o
+
+# target to build an object file
+src/graphics/GLProgram.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o
+.PHONY : src/graphics/GLProgram.cpp.o
+
+src/graphics/GLProgram.i: src/graphics/GLProgram.cpp.i
+.PHONY : src/graphics/GLProgram.i
+
+# target to preprocess a source file
+src/graphics/GLProgram.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.i
+.PHONY : src/graphics/GLProgram.cpp.i
+
+src/graphics/GLProgram.s: src/graphics/GLProgram.cpp.s
+.PHONY : src/graphics/GLProgram.s
+
+# target to generate assembly for a file
+src/graphics/GLProgram.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.s
+.PHONY : src/graphics/GLProgram.cpp.s
+
+src/graphics/GLShader.o: src/graphics/GLShader.cpp.o
+.PHONY : src/graphics/GLShader.o
+
+# target to build an object file
+src/graphics/GLShader.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o
+.PHONY : src/graphics/GLShader.cpp.o
+
+src/graphics/GLShader.i: src/graphics/GLShader.cpp.i
+.PHONY : src/graphics/GLShader.i
+
+# target to preprocess a source file
+src/graphics/GLShader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.i
+.PHONY : src/graphics/GLShader.cpp.i
+
+src/graphics/GLShader.s: src/graphics/GLShader.cpp.s
+.PHONY : src/graphics/GLShader.s
+
+# target to generate assembly for a file
+src/graphics/GLShader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.s
+.PHONY : src/graphics/GLShader.cpp.s
+
+src/graphics/GLVertexArray.o: src/graphics/GLVertexArray.cpp.o
+.PHONY : src/graphics/GLVertexArray.o
+
+# target to build an object file
+src/graphics/GLVertexArray.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o
+.PHONY : src/graphics/GLVertexArray.cpp.o
+
+src/graphics/GLVertexArray.i: src/graphics/GLVertexArray.cpp.i
+.PHONY : src/graphics/GLVertexArray.i
+
+# target to preprocess a source file
+src/graphics/GLVertexArray.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.i
+.PHONY : src/graphics/GLVertexArray.cpp.i
+
+src/graphics/GLVertexArray.s: src/graphics/GLVertexArray.cpp.s
+.PHONY : src/graphics/GLVertexArray.s
+
+# target to generate assembly for a file
+src/graphics/GLVertexArray.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.s
+.PHONY : src/graphics/GLVertexArray.cpp.s
+
+src/graphics/ShaderProgram.o: src/graphics/ShaderProgram.cpp.o
+.PHONY : src/graphics/ShaderProgram.o
+
+# target to build an object file
+src/graphics/ShaderProgram.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o
+.PHONY : src/graphics/ShaderProgram.cpp.o
+
+src/graphics/ShaderProgram.i: src/graphics/ShaderProgram.cpp.i
+.PHONY : src/graphics/ShaderProgram.i
+
+# target to preprocess a source file
+src/graphics/ShaderProgram.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.i
+.PHONY : src/graphics/ShaderProgram.cpp.i
+
+src/graphics/ShaderProgram.s: src/graphics/ShaderProgram.cpp.s
+.PHONY : src/graphics/ShaderProgram.s
+
+# target to generate assembly for a file
+src/graphics/ShaderProgram.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.s
+.PHONY : src/graphics/ShaderProgram.cpp.s
+
+src/scene/SceneInterface.o: src/scene/SceneInterface.cpp.o
+.PHONY : src/scene/SceneInterface.o
+
+# target to build an object file
+src/scene/SceneInterface.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o
+.PHONY : src/scene/SceneInterface.cpp.o
+
+src/scene/SceneInterface.i: src/scene/SceneInterface.cpp.i
+.PHONY : src/scene/SceneInterface.i
+
+# target to preprocess a source file
+src/scene/SceneInterface.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.i
+.PHONY : src/scene/SceneInterface.cpp.i
+
+src/scene/SceneInterface.s: src/scene/SceneInterface.cpp.s
+.PHONY : src/scene/SceneInterface.s
+
+# target to generate assembly for a file
+src/scene/SceneInterface.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.s
+.PHONY : src/scene/SceneInterface.cpp.s
+
+src/time/Time.o: src/time/Time.cpp.o
+.PHONY : src/time/Time.o
+
+# target to build an object file
+src/time/Time.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o
+.PHONY : src/time/Time.cpp.o
+
+src/time/Time.i: src/time/Time.cpp.i
+.PHONY : src/time/Time.i
+
+# target to preprocess a source file
+src/time/Time.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.i
+.PHONY : src/time/Time.cpp.i
+
+src/time/Time.s: src/time/Time.cpp.s
+.PHONY : src/time/Time.s
+
+# target to generate assembly for a file
+src/time/Time.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.s
+.PHONY : src/time/Time.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -268,6 +436,27 @@ help:
 	@echo "... src/glad/glad.o"
 	@echo "... src/glad/glad.i"
 	@echo "... src/glad/glad.s"
+	@echo "... src/graphics/GLBuffer.o"
+	@echo "... src/graphics/GLBuffer.i"
+	@echo "... src/graphics/GLBuffer.s"
+	@echo "... src/graphics/GLProgram.o"
+	@echo "... src/graphics/GLProgram.i"
+	@echo "... src/graphics/GLProgram.s"
+	@echo "... src/graphics/GLShader.o"
+	@echo "... src/graphics/GLShader.i"
+	@echo "... src/graphics/GLShader.s"
+	@echo "... src/graphics/GLVertexArray.o"
+	@echo "... src/graphics/GLVertexArray.i"
+	@echo "... src/graphics/GLVertexArray.s"
+	@echo "... src/graphics/ShaderProgram.o"
+	@echo "... src/graphics/ShaderProgram.i"
+	@echo "... src/graphics/ShaderProgram.s"
+	@echo "... src/scene/SceneInterface.o"
+	@echo "... src/scene/SceneInterface.i"
+	@echo "... src/scene/SceneInterface.s"
+	@echo "... src/time/Time.o"
+	@echo "... src/time/Time.i"
+	@echo "... src/time/Time.s"
 .PHONY : help
 
 

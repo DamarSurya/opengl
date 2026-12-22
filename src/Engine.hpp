@@ -2,6 +2,10 @@
 #include "glad/glad.h"
 #include <GLFW/glfw3.h>
 
+#include "types/Types.hpp"
+
+#include "time/Time.hpp"
+
 #include "logger/Logger.hpp"
 
 #include "WindowConfig.hpp"
@@ -9,6 +13,12 @@
 #include "core/Window.hpp"
 
 #include "scene/SceneInterface.hpp"
+
+#include "graphics/GLBuffer.hpp"
+#include "graphics/GLProgram.hpp"
+#include "graphics/GLShader.hpp"
+#include "graphics/GLVertexArray.hpp"
+#include "graphics/ShaderProgram.hpp"
 
 namespace rona {
 class Engine {
@@ -22,18 +32,22 @@ public:
   ~Engine();
   auto Destroy() -> void;
   auto Run() -> void;
+  auto SetScene(std::shared_ptr<SceneInterface> scene) -> void;
+  auto SetFPSLimit(int fps_limit) -> void;
 
   auto GetWindow() const noexcept -> const Window*;
 
-  Engine(const Engine& ) = delete;
-  auto operator=(const Engine& ) = delete;
+  Engine(const Engine&) = delete;
+  auto operator=(const Engine&) = delete;
   Engine(Engine&& rhs);
   auto operator=(Engine&& rhs) -> Engine&;
+
 private:
   std::unique_ptr<Impl> _impl{nullptr};
-  int _fps{60};
+  std::shared_ptr<SceneInterface> _current_scene{nullptr};
+  int _fps_limit{1};
+  double _target_frame_time{0.0};
   bool _killed{false};
-
 
   Engine() = default;
   Engine(const WindowConfig& window_config);

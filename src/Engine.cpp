@@ -27,16 +27,56 @@ auto Engine::Destroy() -> void {
 }
 
 auto Engine::Run() -> void {
+  if (_current_scene == nullptr)
+    throw Exception("Engine::Run(): Failed to run, scene is not set.");
+  if (!Time::Instance().WasInit())
+    throw Exception("Engine::Run(): Time have not been initialized.");
   auto window_handle = static_cast<GLFWwindow*>(this->_impl->window.GetHandle());
 
+  double currentFrameTime{1.0};
+  double lastFPSTime = GetTime();
+  int fps{1};
+  int fpsCounter{0};
   while (!glfwWindowShouldClose(window_handle)) {
-    glfwPollEvents();
+    double startFrameTime = GetTime();
+    {
+      glfwPollEvents();
 
-    glClear(GL_COLOR_BUFFER_BIT);
-    glClearColor(0, 0, 0, 1);
+      this->_current_scene->Update(0);
+      this->_current_scene->Render();
+    }
+    double endFrameTime = GetTime();
+
+    currentFrameTime = endFrameTime - startFrameTime;
+
+    if (_fps_limit > 0 && currentFrameTime < this->_target_frame_time) {
+      std::this_thread::sleep_for(std::chrono::duration<double, std::milli>(this->_target_frame_time - currentFrameTime));
+    }
+
+    ++fpsCounter;
+    if (GetTime() - lastFPSTime > 1.0) {
+      fps = std::exchange(fpsCounter, 0);
+      lastFPSTime = GetTime();
+    }
+    Time::Instance().Update(currentFrameTime, fps);
 
     glfwSwapBuffers(window_handle);
   }
+}
+auto Engine::SetScene(std::shared_ptr<SceneInterface> scene) -> void {
+  if (scene->_enginePtr == nullptr) {
+    scene->_enginePtr = this;
+    try {
+      scene->InitScene();
+    } catch (const std::exception& e) {
+      throw e;
+    }
+    this->_current_scene = scene;
+  }
+}
+auto Engine::SetFPSLimit(int fps_limit) -> void { 
+  this->_fps_limit = fps_limit; 
+  this->_target_frame_time = 1000.0 / fps_limit;
 }
 
 auto Engine::GetWindow() const noexcept -> const Window* { return &this->_impl->window; }
@@ -59,6 +99,7 @@ Engine::Engine(const WindowConfig& window_config) {
   this->_impl = std::make_unique<Impl>();
   try {
     this->_impl->window = CreateWindow(window_config);
+    Time::Instance().Init();
   } catch (const std::exception& e) {
     glfwTerminate();
     throw Exception(GetGLFWError());

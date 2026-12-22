@@ -7,11 +7,11 @@ C_DEFINES =
 
 C_INCLUDES = -I/home/user/projects/opengl/./src
 
-C_FLAGS = 
+C_FLAGS = -Wall -Wextra
 
 CXX_DEFINES = 
 
 CXX_INCLUDES = -I/home/user/projects/opengl/./src
 
-CXX_FLAGS = 
+CXX_FLAGS = -Wall -Wextra
 

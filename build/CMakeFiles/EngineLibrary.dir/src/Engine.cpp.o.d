@@ -14,70 +14,46 @@ CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o: \
  /usr/include/bits/stdint-intn.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h /usr/include/GLFW/glfw3.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h \
- /home/user/projects/opengl/src/logger/Logger.hpp \
- /usr/include/spdlog/spdlog.h /usr/include/spdlog/common.h \
- /usr/include/spdlog/details/null_mutex.h /usr/include/c++/16/atomic \
- /usr/include/c++/16/bits/version.h \
+ /home/user/projects/opengl/src/types/Types.hpp \
+ /usr/include/c++/16/cstddef \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/os_defines.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/cpu_defines.h \
  /usr/include/c++/16/pstl/pstl_config.h \
- /usr/include/c++/16/bits/atomic_base.h /usr/include/c++/16/new \
- /usr/include/c++/16/bits/exception.h \
- /usr/include/c++/16/bits/new_except.h \
- /usr/include/c++/16/bits/exception_defines.h \
- /usr/include/c++/16/bits/atomic_lockfree_defines.h \
- /usr/include/c++/16/bits/move.h /usr/include/c++/16/type_traits \
- /usr/include/c++/16/bits/atomic_wait.h \
- /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr.h \
- /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr-default.h \
- /usr/include/pthread.h /usr/include/sched.h \
- /usr/include/bits/types/time_t.h \
+ /usr/include/c++/16/bits/version.h /usr/include/c++/16/cstdint \
+ /home/user/projects/opengl/src/time/Time.hpp /usr/include/c++/16/chrono \
+ /usr/include/c++/16/bits/chrono.h /usr/include/c++/16/ratio \
+ /usr/include/c++/16/type_traits /usr/include/c++/16/limits \
+ /usr/include/c++/16/ctime /usr/include/time.h /usr/include/bits/time.h \
+ /usr/include/bits/timex.h /usr/include/bits/types/struct_timeval.h \
+ /usr/include/bits/types/clock_t.h /usr/include/bits/types/time_t.h \
+ /usr/include/bits/types/struct_tm.h \
  /usr/include/bits/types/struct_timespec.h /usr/include/bits/endian.h \
- /usr/include/bits/endianness.h /usr/include/bits/sched.h \
- /usr/include/linux/sched/types.h /usr/include/linux/types.h \
- /usr/include/asm/types.h /usr/include/asm-generic/types.h \
- /usr/include/asm-generic/int-ll64.h /usr/include/asm/bitsperlong.h \
- /usr/include/asm-generic/bitsperlong.h /usr/include/linux/posix_types.h \
- /usr/include/linux/stddef.h /usr/include/asm/posix_types.h \
- /usr/include/asm/posix_types_64.h /usr/include/asm-generic/posix_types.h \
- /usr/include/bits/types/struct_sched_param.h /usr/include/bits/cpu-set.h \
- /usr/include/time.h /usr/include/bits/time.h /usr/include/bits/timex.h \
- /usr/include/bits/types/struct_timeval.h \
- /usr/include/bits/types/clock_t.h /usr/include/bits/types/struct_tm.h \
- /usr/include/bits/types/clockid_t.h /usr/include/bits/types/timer_t.h \
+ /usr/include/bits/endianness.h /usr/include/bits/types/clockid_t.h \
+ /usr/include/bits/types/timer_t.h \
  /usr/include/bits/types/struct_itimerspec.h \
  /usr/include/bits/types/locale_t.h /usr/include/bits/types/__locale_t.h \
- /usr/include/bits/pthreadtypes.h /usr/include/bits/thread-shared-types.h \
- /usr/include/bits/pthreadtypes-arch.h \
- /usr/include/bits/atomic_wide_counter.h /usr/include/bits/struct_mutex.h \
- /usr/include/bits/struct_rwlock.h /usr/include/bits/setjmp.h \
- /usr/include/bits/types/__sigset_t.h \
- /usr/include/bits/types/struct___jmp_buf_tag.h \
- /usr/include/bits/pthread_stack_min-dynamic.h \
+ /usr/include/c++/16/bits/parse_numbers.h \
  /usr/include/c++/16/ext/numeric_traits.h \
  /usr/include/c++/16/bits/cpp_type_traits.h \
- /usr/include/c++/16/ext/type_traits.h \
- /usr/include/c++/16/bits/stl_pair.h /usr/include/c++/16/bits/utility.h \
- /usr/include/c++/16/compare /usr/include/c++/16/concepts \
- /usr/include/c++/16/cstdint /usr/include/c++/16/utility \
- /usr/include/c++/16/bits/stl_relops.h \
- /usr/include/c++/16/initializer_list /usr/include/c++/16/bits/intcmp.h \
- /usr/include/spdlog/tweakme.h /usr/include/c++/16/chrono \
- /usr/include/c++/16/bits/chrono.h /usr/include/c++/16/ratio \
- /usr/include/c++/16/limits /usr/include/c++/16/ctime \
- /usr/include/c++/16/bits/parse_numbers.h \
- /usr/include/c++/16/bits/stl_algo.h \
+ /usr/include/c++/16/ext/type_traits.h /usr/include/c++/16/concepts \
+ /usr/include/c++/16/compare /usr/include/c++/16/bits/stl_algo.h \
  /usr/include/c++/16/bits/algorithmfwd.h \
+ /usr/include/c++/16/bits/stl_pair.h /usr/include/c++/16/bits/move.h \
+ /usr/include/c++/16/bits/utility.h \
  /usr/include/c++/16/bits/stl_iterator_base_types.h \
  /usr/include/c++/16/bits/iterator_concepts.h \
  /usr/include/c++/16/bits/ptr_traits.h \
  /usr/include/c++/16/bits/ranges_cmp.h \
+ /usr/include/c++/16/initializer_list \
  /usr/include/c++/16/bits/stl_algobase.h \
  /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
  /usr/include/c++/16/bits/concept_check.h \
  /usr/include/c++/16/debug/assertions.h \
- /usr/include/c++/16/bits/stl_iterator.h \
+ /usr/include/c++/16/bits/stl_iterator.h /usr/include/c++/16/new \
+ /usr/include/c++/16/bits/exception.h \
+ /usr/include/c++/16/bits/new_except.h \
+ /usr/include/c++/16/bits/exception_defines.h \
  /usr/include/c++/16/bits/stl_construct.h \
  /usr/include/c++/16/debug/debug.h \
  /usr/include/c++/16/bits/predefined_ops.h \
@@ -92,8 +68,12 @@ CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o: \
  /usr/include/endian.h /usr/include/bits/byteswap.h \
  /usr/include/bits/uintn-identity.h /usr/include/sys/select.h \
  /usr/include/bits/select.h /usr/include/bits/types/sigset_t.h \
- /usr/include/alloca.h /usr/include/bits/stdlib-float.h \
- /usr/include/c++/16/bits/std_abs.h \
+ /usr/include/bits/types/__sigset_t.h /usr/include/bits/pthreadtypes.h \
+ /usr/include/bits/thread-shared-types.h \
+ /usr/include/bits/pthreadtypes-arch.h \
+ /usr/include/bits/atomic_wide_counter.h /usr/include/bits/struct_mutex.h \
+ /usr/include/bits/struct_rwlock.h /usr/include/alloca.h \
+ /usr/include/bits/stdlib-float.h /usr/include/c++/16/bits/std_abs.h \
  /usr/include/c++/16/bits/range_access.h /usr/include/c++/16/sstream \
  /usr/include/c++/16/bits/requires_hosted.h /usr/include/c++/16/istream \
  /usr/include/c++/16/ios /usr/include/c++/16/iosfwd \
@@ -115,6 +95,19 @@ CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o: \
  /usr/include/bits/locale.h /usr/include/c++/16/cctype \
  /usr/include/ctype.h /usr/include/c++/16/bits/ios_base.h \
  /usr/include/c++/16/ext/atomicity.h \
+ /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr.h \
+ /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr-default.h \
+ /usr/include/pthread.h /usr/include/sched.h /usr/include/bits/sched.h \
+ /usr/include/linux/sched/types.h /usr/include/linux/types.h \
+ /usr/include/asm/types.h /usr/include/asm-generic/types.h \
+ /usr/include/asm-generic/int-ll64.h /usr/include/asm/bitsperlong.h \
+ /usr/include/asm-generic/bitsperlong.h /usr/include/linux/posix_types.h \
+ /usr/include/linux/stddef.h /usr/include/asm/posix_types.h \
+ /usr/include/asm/posix_types_64.h /usr/include/asm-generic/posix_types.h \
+ /usr/include/bits/types/struct_sched_param.h /usr/include/bits/cpu-set.h \
+ /usr/include/bits/setjmp.h \
+ /usr/include/bits/types/struct___jmp_buf_tag.h \
+ /usr/include/bits/pthread_stack_min-dynamic.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
  /usr/include/sys/single_threaded.h \
  /usr/include/c++/16/bits/locale_classes.h \
@@ -146,7 +139,7 @@ CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o: \
  /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
  /usr/include/bits/types/error_t.h /usr/include/c++/16/bits/charconv.h \
  /usr/include/c++/16/bits/basic_string.tcc \
- /usr/include/c++/16/bits/memory_resource.h /usr/include/c++/16/cstddef \
+ /usr/include/c++/16/bits/memory_resource.h \
  /usr/include/c++/16/bits/uses_allocator.h \
  /usr/include/c++/16/bits/uses_allocator_args.h /usr/include/c++/16/tuple \
  /usr/include/c++/16/bits/invoke.h /usr/include/c++/16/bits/ranges_util.h \
@@ -193,7 +186,15 @@ CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o: \
  /usr/include/c++/16/bits/formatfwd.h \
  /usr/include/c++/16/bits/ranges_algobase.h \
  /usr/include/c++/16/bits/unicode.h \
- /usr/include/c++/16/bits/unicode-data.h /usr/include/c++/16/functional \
+ /usr/include/c++/16/bits/unicode-data.h \
+ /home/user/projects/opengl/src/logger/Logger.hpp \
+ /usr/include/spdlog/spdlog.h /usr/include/spdlog/common.h \
+ /usr/include/spdlog/details/null_mutex.h /usr/include/c++/16/atomic \
+ /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/bits/atomic_wait.h /usr/include/c++/16/utility \
+ /usr/include/c++/16/bits/stl_relops.h /usr/include/c++/16/bits/intcmp.h \
+ /usr/include/spdlog/tweakme.h /usr/include/c++/16/functional \
  /usr/include/c++/16/bits/std_function.h \
  /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
@@ -290,5 +291,12 @@ CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o: \
  /home/user/projects/opengl/src/logger/Logger.inl \
  /home/user/projects/opengl/src/WindowConfig.hpp \
  /home/user/projects/opengl/src/core/Window.hpp \
+ /home/user/projects/opengl/src/scene/SceneInterface.hpp \
+ /home/user/projects/opengl/src/graphics/GLBuffer.hpp \
+ /home/user/projects/opengl/./src/glad/glad.h \
+ /home/user/projects/opengl/src/graphics/GLProgram.hpp \
+ /home/user/projects/opengl/src/graphics/GLShader.hpp \
+ /home/user/projects/opengl/src/graphics/GLVertexArray.hpp \
+ /home/user/projects/opengl/src/graphics/ShaderProgram.hpp \
  /home/user/projects/opengl/src/error/Exception.hpp \
  /home/user/projects/opengl/src/error/GLFW_Error.hpp

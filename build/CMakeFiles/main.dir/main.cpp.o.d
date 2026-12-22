@@ -147,14 +147,9 @@ CMakeFiles/main.dir/main.cpp.o: /home/user/projects/opengl/main.cpp \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
  /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h /usr/include/GLFW/glfw3.h \
- /home/user/projects/opengl/./src/logger/Logger.hpp \
- /usr/include/spdlog/spdlog.h /usr/include/spdlog/common.h \
- /usr/include/spdlog/details/null_mutex.h /usr/include/c++/16/atomic \
- /usr/include/c++/16/bits/atomic_base.h \
- /usr/include/c++/16/bits/atomic_lockfree_defines.h \
- /usr/include/c++/16/bits/atomic_wait.h /usr/include/c++/16/cstdint \
- /usr/include/c++/16/utility /usr/include/c++/16/bits/stl_relops.h \
- /usr/include/c++/16/bits/intcmp.h /usr/include/spdlog/tweakme.h \
+ /home/user/projects/opengl/./src/types/Types.hpp \
+ /usr/include/c++/16/cstdint \
+ /home/user/projects/opengl/./src/time/Time.hpp \
  /usr/include/c++/16/chrono /usr/include/c++/16/bits/chrono.h \
  /usr/include/c++/16/ratio /usr/include/c++/16/ctime \
  /usr/include/c++/16/bits/parse_numbers.h \
@@ -188,7 +183,15 @@ CMakeFiles/main.dir/main.cpp.o: /home/user/projects/opengl/main.cpp \
  /usr/include/c++/16/bits/formatfwd.h \
  /usr/include/c++/16/bits/ranges_algobase.h \
  /usr/include/c++/16/bits/unicode.h \
- /usr/include/c++/16/bits/unicode-data.h /usr/include/c++/16/functional \
+ /usr/include/c++/16/bits/unicode-data.h \
+ /home/user/projects/opengl/./src/logger/Logger.hpp \
+ /usr/include/spdlog/spdlog.h /usr/include/spdlog/common.h \
+ /usr/include/spdlog/details/null_mutex.h /usr/include/c++/16/atomic \
+ /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/bits/atomic_wait.h /usr/include/c++/16/utility \
+ /usr/include/c++/16/bits/stl_relops.h /usr/include/c++/16/bits/intcmp.h \
+ /usr/include/spdlog/tweakme.h /usr/include/c++/16/functional \
  /usr/include/c++/16/bits/std_function.h \
  /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
@@ -284,4 +287,18 @@ CMakeFiles/main.dir/main.cpp.o: /home/user/projects/opengl/main.cpp \
  /usr/include/spdlog/version.h /usr/include/spdlog/spdlog-inl.h \
  /home/user/projects/opengl/./src/logger/Logger.inl \
  /home/user/projects/opengl/./src/WindowConfig.hpp \
- /home/user/projects/opengl/./src/core/Window.hpp
+ /home/user/projects/opengl/./src/core/Window.hpp \
+ /home/user/projects/opengl/./src/scene/SceneInterface.hpp \
+ /home/user/projects/opengl/./src/graphics/GLBuffer.hpp \
+ /home/user/projects/opengl/./src/glad/glad.h \
+ /home/user/projects/opengl/./src/graphics/GLProgram.hpp \
+ /home/user/projects/opengl/./src/graphics/GLShader.hpp \
+ /home/user/projects/opengl/./src/graphics/GLVertexArray.hpp \
+ /home/user/projects/opengl/./src/graphics/ShaderProgram.hpp \
+ /home/user/projects/opengl/./src/event/EventDispatcher.hpp \
+ /usr/include/c++/16/queue /usr/include/c++/16/deque \
+ /usr/include/c++/16/bits/stl_deque.h /usr/include/c++/16/bits/deque.tcc \
+ /usr/include/c++/16/bits/stl_queue.h \
+ /home/user/projects/opengl/./src/event/EventInterface.hpp \
+ /usr/include/c++/16/typeindex \
+ /home/user/projects/opengl/./src/event/EventDispatcher.inl

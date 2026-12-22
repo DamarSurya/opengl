@@ -100,10 +100,24 @@ CMakeFiles/EngineLibrary.dir/src/glad/glad.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/EngineLibrary.dir/src/glad/glad.c.s"
 	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/user/projects/opengl/src/glad/glad.c -o CMakeFiles/EngineLibrary.dir/src/glad/glad.c.s
 
+CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o: CMakeFiles/EngineLibrary.dir/flags.make
+CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o: /home/user/projects/opengl/src/time/Time.cpp
+CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o: CMakeFiles/EngineLibrary.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o -MF CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o.d -o CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o -c /home/user/projects/opengl/src/time/Time.cpp
+
+CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.i"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/projects/opengl/src/time/Time.cpp > CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.i
+
+CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.s"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/projects/opengl/src/time/Time.cpp -o CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.s
+
 CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o: CMakeFiles/EngineLibrary.dir/flags.make
 CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o: /home/user/projects/opengl/src/core/Window.cpp
 CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o: CMakeFiles/EngineLibrary.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o"
 	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o -MF CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o.d -o CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o -c /home/user/projects/opengl/src/core/Window.cpp
 
 CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.i: cmake_force
@@ -114,21 +128,119 @@ CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.s"
 	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/projects/opengl/src/core/Window.cpp -o CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.s
 
+CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o: CMakeFiles/EngineLibrary.dir/flags.make
+CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o: /home/user/projects/opengl/src/scene/SceneInterface.cpp
+CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o: CMakeFiles/EngineLibrary.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o -MF CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o.d -o CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o -c /home/user/projects/opengl/src/scene/SceneInterface.cpp
+
+CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.i"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/projects/opengl/src/scene/SceneInterface.cpp > CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.i
+
+CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.s"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/projects/opengl/src/scene/SceneInterface.cpp -o CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.s
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o: CMakeFiles/EngineLibrary.dir/flags.make
+CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o: /home/user/projects/opengl/src/graphics/GLVertexArray.cpp
+CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o: CMakeFiles/EngineLibrary.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o -MF CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o.d -o CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o -c /home/user/projects/opengl/src/graphics/GLVertexArray.cpp
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.i"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/projects/opengl/src/graphics/GLVertexArray.cpp > CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.i
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.s"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/projects/opengl/src/graphics/GLVertexArray.cpp -o CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.s
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o: CMakeFiles/EngineLibrary.dir/flags.make
+CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o: /home/user/projects/opengl/src/graphics/GLBuffer.cpp
+CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o: CMakeFiles/EngineLibrary.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o -MF CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o.d -o CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o -c /home/user/projects/opengl/src/graphics/GLBuffer.cpp
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.i"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/projects/opengl/src/graphics/GLBuffer.cpp > CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.i
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.s"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/projects/opengl/src/graphics/GLBuffer.cpp -o CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.s
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o: CMakeFiles/EngineLibrary.dir/flags.make
+CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o: /home/user/projects/opengl/src/graphics/GLShader.cpp
+CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o: CMakeFiles/EngineLibrary.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o -MF CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o.d -o CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o -c /home/user/projects/opengl/src/graphics/GLShader.cpp
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.i"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/projects/opengl/src/graphics/GLShader.cpp > CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.i
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.s"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/projects/opengl/src/graphics/GLShader.cpp -o CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.s
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o: CMakeFiles/EngineLibrary.dir/flags.make
+CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o: /home/user/projects/opengl/src/graphics/GLProgram.cpp
+CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o: CMakeFiles/EngineLibrary.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o -MF CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o.d -o CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o -c /home/user/projects/opengl/src/graphics/GLProgram.cpp
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.i"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/projects/opengl/src/graphics/GLProgram.cpp > CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.i
+
+CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.s"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/projects/opengl/src/graphics/GLProgram.cpp -o CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.s
+
+CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o: CMakeFiles/EngineLibrary.dir/flags.make
+CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o: /home/user/projects/opengl/src/graphics/ShaderProgram.cpp
+CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o: CMakeFiles/EngineLibrary.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o -MF CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o.d -o CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o -c /home/user/projects/opengl/src/graphics/ShaderProgram.cpp
+
+CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.i"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/projects/opengl/src/graphics/ShaderProgram.cpp > CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.i
+
+CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.s"
+	/usr/sbin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/projects/opengl/src/graphics/ShaderProgram.cpp -o CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.s
+
 # Object files for target EngineLibrary
 EngineLibrary_OBJECTS = \
 "CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o" \
 "CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o" \
-"CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o"
+"CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o" \
+"CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o" \
+"CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o" \
+"CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o" \
+"CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o" \
+"CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o" \
+"CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o" \
+"CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o"
 
 # External object files for target EngineLibrary
 EngineLibrary_EXTERNAL_OBJECTS =
 
 libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o
 libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o
+libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o
 libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o
+libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o
+libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o
+libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o
+libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o
+libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o
+libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o
 libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/build.make
 libEngineLibrary.a: CMakeFiles/EngineLibrary.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libEngineLibrary.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/user/projects/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX static library libEngineLibrary.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/EngineLibrary.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/EngineLibrary.dir/link.txt --verbose=$(VERBOSE)
 

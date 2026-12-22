@@ -5,15 +5,27 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(glfw3 REQUIRED)
 
+add_compile_options(-Wall -Wextra)
+
 add_library(EngineLibrary)
 target_sources(EngineLibrary
   PRIVATE
 
   ./src/Engine.cpp
   ./src/glad/glad.c
-  
+
+  ./src/time/Time.cpp
 
   ./src/core/Window.cpp
+
+  ./src/scene/SceneInterface.cpp
+
+  ./src/graphics/GLVertexArray.cpp
+  ./src/graphics/GLBuffer.cpp
+  ./src/graphics/GLShader.cpp
+  ./src/graphics/GLProgram.cpp
+  ./src/graphics/ShaderProgram.cpp
+
 
   PUBLIC
   FILE_SET headers
@@ -25,6 +37,8 @@ target_sources(EngineLibrary
   ./src/Engine.hpp
   ./src/glad/glad.h
 
+  ./src/time/Time.hpp
+
   ./src/logger/Logger.hpp
 
   ./src/WindowConfig.hpp
@@ -33,6 +47,15 @@ target_sources(EngineLibrary
   
   ./src/error/Exception.hpp
   ./src/error/GLFW_Error.hpp
+
+  ./src/scene/SceneInterface.hpp
+
+  ./src/graphics/GLVertexArray.hpp
+  ./src/graphics/GLBuffer.hpp
+  ./src/graphics/GLShader.hpp
+  ./src/graphics/GLProgram.hpp
+  ./src/graphics/ShaderProgram.hpp
+  
   
 
 )
@@ -48,4 +71,6 @@ target_link_libraries(main PRIVATE
   GL 
   glfw
   fmt
+
+  -fsanitize=address
 )

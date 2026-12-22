@@ -1,25 +1,67 @@
 [
 {
   "directory": "/home/user/projects/opengl/build",
-  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src  -o CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o -c /home/user/projects/opengl/src/Engine.cpp",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o -c /home/user/projects/opengl/src/Engine.cpp",
   "file": "/home/user/projects/opengl/src/Engine.cpp",
   "output": "CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o"
 },
 {
   "directory": "/home/user/projects/opengl/build",
-  "command": "/usr/sbin/cc  -I/home/user/projects/opengl/./src  -o CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o -c /home/user/projects/opengl/src/glad/glad.c",
+  "command": "/usr/sbin/cc  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o -c /home/user/projects/opengl/src/glad/glad.c",
   "file": "/home/user/projects/opengl/src/glad/glad.c",
   "output": "CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o"
 },
 {
   "directory": "/home/user/projects/opengl/build",
-  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src  -o CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o -c /home/user/projects/opengl/src/core/Window.cpp",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o -c /home/user/projects/opengl/src/time/Time.cpp",
+  "file": "/home/user/projects/opengl/src/time/Time.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/time/Time.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o -c /home/user/projects/opengl/src/core/Window.cpp",
   "file": "/home/user/projects/opengl/src/core/Window.cpp",
   "output": "CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o"
 },
 {
   "directory": "/home/user/projects/opengl/build",
-  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src  -o CMakeFiles/main.dir/main.cpp.o -c /home/user/projects/opengl/main.cpp",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o -c /home/user/projects/opengl/src/scene/SceneInterface.cpp",
+  "file": "/home/user/projects/opengl/src/scene/SceneInterface.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/scene/SceneInterface.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o -c /home/user/projects/opengl/src/graphics/GLVertexArray.cpp",
+  "file": "/home/user/projects/opengl/src/graphics/GLVertexArray.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o -c /home/user/projects/opengl/src/graphics/GLBuffer.cpp",
+  "file": "/home/user/projects/opengl/src/graphics/GLBuffer.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o -c /home/user/projects/opengl/src/graphics/GLShader.cpp",
+  "file": "/home/user/projects/opengl/src/graphics/GLShader.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/graphics/GLShader.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o -c /home/user/projects/opengl/src/graphics/GLProgram.cpp",
+  "file": "/home/user/projects/opengl/src/graphics/GLProgram.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/graphics/GLProgram.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o -c /home/user/projects/opengl/src/graphics/ShaderProgram.cpp",
+  "file": "/home/user/projects/opengl/src/graphics/ShaderProgram.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/graphics/ShaderProgram.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/main.dir/main.cpp.o -c /home/user/projects/opengl/main.cpp",
   "file": "/home/user/projects/opengl/main.cpp",
   "output": "CMakeFiles/main.dir/main.cpp.o"
 }

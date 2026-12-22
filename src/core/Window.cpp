@@ -28,6 +28,8 @@ auto Window::Destroy() -> void {
   _impl.reset();
   Logger::Debug("Window::Destroy(): Window Destroyed.");
 }
+
+auto Window::SetSwapInterval(int interval) const noexcept -> void { glfwSwapInterval(interval); }
 auto Window::GetHandle() const noexcept -> void* { return static_cast<void*>(_impl->handle); }
 auto Window::Title() const noexcept -> std::string { return _impl->config.title; }
 auto Window::Width() const noexcept -> int { return _impl->config.width; }
@@ -49,6 +51,7 @@ Window::Window(const WindowConfig& config) {
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, config.version_major);
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, config.version_minor);
   glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
+  glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_ANY_PROFILE);
 
   GLFWwindow* window = glfwCreateWindow(config.width, config.height, config.title.c_str(), NULL, NULL);
