@@ -20,6 +20,8 @@ target_sources(EngineLibrary
 
   ./src/scene/SceneInterface.cpp
 
+  ./src/event/Event.cpp
+
   ./src/graphics/GLVertexArray.cpp
   ./src/graphics/GLBuffer.cpp
   ./src/graphics/GLShader.cpp
@@ -50,6 +52,12 @@ target_sources(EngineLibrary
 
   ./src/scene/SceneInterface.hpp
 
+  ./src/event/EventInterface.hpp
+  ./src/event/Event.hpp
+  ./src/event/EventDispatcher.hpp
+  ./src/event/KeyEvent.hpp
+
+
   ./src/graphics/GLVertexArray.hpp
   ./src/graphics/GLBuffer.hpp
   ./src/graphics/GLShader.hpp
@@ -72,5 +80,4 @@ target_link_libraries(main PRIVATE
   glfw
   fmt
 
-  -fsanitize=address
 )

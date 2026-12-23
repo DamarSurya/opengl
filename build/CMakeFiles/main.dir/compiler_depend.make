@@ -5,9 +5,11 @@ CMakeFiles/main.dir/main.cpp.o: /home/user/projects/opengl/main.cpp \
   /home/user/projects/opengl/src/Engine.hpp \
   /home/user/projects/opengl/src/WindowConfig.hpp \
   /home/user/projects/opengl/src/core/Window.hpp \
+  /home/user/projects/opengl/src/event/Event.hpp \
   /home/user/projects/opengl/src/event/EventDispatcher.hpp \
   /home/user/projects/opengl/src/event/EventDispatcher.inl \
   /home/user/projects/opengl/src/event/EventInterface.hpp \
+  /home/user/projects/opengl/src/event/KeyEvent.hpp \
   /home/user/projects/opengl/src/glad/glad.h \
   /home/user/projects/opengl/src/graphics/GLBuffer.hpp \
   /home/user/projects/opengl/src/graphics/GLProgram.hpp \
@@ -443,14 +445,12 @@ main: /usr/lib/Scrt1.o \
   /usr/lib/crti.o \
   /usr/lib/crtn.o \
   /usr/lib/libGL.so \
-  /usr/lib/libasan.so \
   /usr/lib/libc.so \
   /usr/lib/libfmt.so \
   /usr/lib/libgcc_s.so.1 \
   /usr/lib/libm.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o \
-  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libasan_preinit.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a \
@@ -594,8 +594,6 @@ libEngineLibrary.a:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr.h:
 
-/usr/include/c++/16/x86_64-pc-linux-gnu/bits/error_constants.h:
-
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/cpu_defines.h:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h:
@@ -716,9 +714,7 @@ libEngineLibrary.a:
 
 /usr/include/c++/16/bits/utility.h:
 
-/usr/include/bits/wctype-wchar.h:
-
-/usr/include/c++/16/bits/unique_lock.h:
+/usr/include/c++/16/bits/uses_allocator_args.h:
 
 /usr/include/c++/16/new:
 
@@ -828,12 +824,6 @@ libEngineLibrary.a:
 
 /usr/include/c++/16/algorithm:
 
-/usr/include/bits/waitstatus.h:
-
-/usr/include/bits/wchar.h:
-
-/usr/include/bits/types/struct___jmp_buf_tag.h:
-
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h:
 
 /usr/include/bits/setjmp.h:
@@ -868,9 +858,13 @@ libEngineLibrary.a:
 
 /usr/include/bits/math-vector.h:
 
-/usr/include/c++/16/semaphore:
+/usr/include/bits/long-double.h:
 
-/usr/include/asm/bitsperlong.h:
+/usr/include/bits/syscall.h:
+
+/usr/include/bits/iscanonical.h:
+
+/usr/include/c++/16/bits/ios_base.h:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/ctype_inline.h:
 
@@ -889,6 +883,12 @@ libEngineLibrary.a:
 /home/user/projects/opengl/src/graphics/ShaderProgram.hpp:
 
 /home/user/projects/opengl/src/logger/Logger.hpp:
+
+/usr/include/bits/waitstatus.h:
+
+/usr/include/bits/types/struct___jmp_buf_tag.h:
+
+/usr/include/bits/wchar.h:
 
 /home/user/projects/opengl/src/core/Window.hpp:
 
@@ -926,9 +926,19 @@ libEngineLibrary.a:
 
 /usr/include/bits/floatn-common.h:
 
-/usr/include/c++/16/bits/vector.tcc:
+/usr/include/c++/16/iosfwd:
 
-/usr/include/bits/floatn.h:
+/usr/include/bits/types/__sigset_t.h:
+
+/usr/include/c++/16/bits/stl_map.h:
+
+/usr/include/c++/16/bits/uses_allocator.h:
+
+/usr/include/asm-generic/posix_types.h:
+
+/usr/include/bits/types/sigset_t.h:
+
+/usr/include/bits/cloexec.h:
 
 /home/user/projects/opengl/src/types/Types.hpp:
 
@@ -970,21 +980,11 @@ libEngineLibrary.a:
 
 /home/user/projects/opengl/src/logger/Logger.inl:
 
-/usr/include/bits/iscanonical.h:
-
-/usr/include/bits/syscall.h:
-
-/usr/include/c++/16/bits/ios_base.h:
-
 /home/user/projects/opengl/main.cpp:
 
 /usr/include/sys/single_threaded.h:
 
 /usr/include/c++/16/atomic:
-
-/usr/include/spdlog/sinks/sink-inl.h:
-
-/usr/include/bits/libc-header-start.h:
 
 /usr/include/wchar.h:
 
@@ -1000,25 +1000,13 @@ libEngineLibrary.a:
 
 /usr/include/c++/16/bits/basic_string.tcc:
 
-/usr/include/c++/16/iosfwd:
+/usr/include/c++/16/x86_64-pc-linux-gnu/bits/error_constants.h:
 
-/usr/include/bits/types/__sigset_t.h:
+/home/user/projects/opengl/src/event/Event.hpp:
 
-/usr/include/c++/16/bits/stl_map.h:
+/usr/include/c++/16/cstdint:
 
-/usr/include/bits/types/sigset_t.h:
-
-/usr/include/bits/cloexec.h:
-
-/usr/include/errno.h:
-
-/usr/include/bits/getopt_posix.h:
-
-/usr/include/asm/posix_types_64.h:
-
-/usr/include/bits/time.h:
-
-/usr/include/asm/posix_types.h:
+/usr/include/c++/16/bits/basic_ios.tcc:
 
 /usr/include/c++/16/bits/stdexcept_except.h:
 
@@ -1026,7 +1014,29 @@ libEngineLibrary.a:
 
 /usr/include/asm/types.h:
 
-/usr/include/bits/long-double.h:
+/usr/include/c++/16/bits/vector.tcc:
+
+/usr/include/bits/floatn.h:
+
+/usr/include/errno.h:
+
+/usr/include/bits/getopt_posix.h:
+
+/home/user/projects/opengl/src/event/KeyEvent.hpp:
+
+/usr/include/spdlog/sinks/sink-inl.h:
+
+/usr/include/bits/libc-header-start.h:
+
+/usr/include/c++/16/semaphore:
+
+/usr/include/asm/bitsperlong.h:
+
+/usr/include/asm/posix_types_64.h:
+
+/usr/include/bits/time.h:
+
+/usr/include/asm/posix_types.h:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h:
 
@@ -1102,8 +1112,6 @@ libEngineLibrary.a:
 
 /usr/include/bits/getopt_core.h:
 
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libasan_preinit.o:
-
 /usr/include/c++/16/stdlib.h:
 
 /usr/include/bits/byteswap.h:
@@ -1113,6 +1121,10 @@ libEngineLibrary.a:
 /usr/include/bits/timesize.h:
 
 /home/user/projects/opengl/src/graphics/GLVertexArray.hpp:
+
+/usr/include/bits/wctype-wchar.h:
+
+/usr/include/c++/16/bits/unique_lock.h:
 
 /usr/include/stdio.h:
 
@@ -1131,8 +1143,6 @@ libEngineLibrary.a:
 /usr/lib/libGLdispatch.so.0:
 
 /usr/include/c++/16/bits/ranges_base.h:
-
-/usr/include/c++/16/bits/uses_allocator_args.h:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h:
 
@@ -1180,10 +1190,6 @@ libEngineLibrary.a:
 
 /usr/include/c++/16/bits/basic_ios.h:
 
-/usr/include/c++/16/cstdint:
-
-/usr/include/c++/16/bits/basic_ios.tcc:
-
 /usr/include/c++/16/bits/basic_string.h:
 
 /usr/include/c++/16/bits/binders.h:
@@ -1193,8 +1199,6 @@ libEngineLibrary.a:
 /usr/include/bits/statx-generic.h:
 
 /usr/include/c++/16/bits/this_thread_sleep.h:
-
-/usr/lib/libasan.so:
 
 /usr/include/bits/types/__fpos_t.h:
 
@@ -1363,10 +1367,6 @@ libEngineLibrary.a:
 /usr/include/asm-generic/types.h:
 
 /usr/include/c++/16/bits/stl_bvector.h:
-
-/usr/include/asm-generic/posix_types.h:
-
-/usr/include/c++/16/bits/uses_allocator.h:
 
 /usr/include/bits/waitflags.h:
 

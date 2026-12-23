@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o.d"
   "CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o"
   "CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.o.d"
+  "CMakeFiles/EngineLibrary.dir/src/event/Event.cpp.o"
+  "CMakeFiles/EngineLibrary.dir/src/event/Event.cpp.o.d"
   "CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o"
   "CMakeFiles/EngineLibrary.dir/src/glad/glad.c.o.d"
   "CMakeFiles/EngineLibrary.dir/src/graphics/GLBuffer.cpp.o"

@@ -222,6 +222,30 @@ src/core/Window.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/core/Window.cpp.s
 .PHONY : src/core/Window.cpp.s
 
+src/event/Event.o: src/event/Event.cpp.o
+.PHONY : src/event/Event.o
+
+# target to build an object file
+src/event/Event.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/event/Event.cpp.o
+.PHONY : src/event/Event.cpp.o
+
+src/event/Event.i: src/event/Event.cpp.i
+.PHONY : src/event/Event.i
+
+# target to preprocess a source file
+src/event/Event.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/event/Event.cpp.i
+.PHONY : src/event/Event.cpp.i
+
+src/event/Event.s: src/event/Event.cpp.s
+.PHONY : src/event/Event.s
+
+# target to generate assembly for a file
+src/event/Event.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/EngineLibrary.dir/build.make CMakeFiles/EngineLibrary.dir/src/event/Event.cpp.s
+.PHONY : src/event/Event.cpp.s
+
 src/glad/glad.o: src/glad/glad.c.o
 .PHONY : src/glad/glad.o
 
@@ -433,6 +457,9 @@ help:
 	@echo "... src/core/Window.o"
 	@echo "... src/core/Window.i"
 	@echo "... src/core/Window.s"
+	@echo "... src/event/Event.o"
+	@echo "... src/event/Event.i"
+	@echo "... src/event/Event.s"
 	@echo "... src/glad/glad.o"
 	@echo "... src/glad/glad.i"
 	@echo "... src/glad/glad.s"

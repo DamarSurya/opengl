@@ -31,6 +31,12 @@
 },
 {
   "directory": "/home/user/projects/opengl/build",
+  "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/event/Event.cpp.o -c /home/user/projects/opengl/src/event/Event.cpp",
+  "file": "/home/user/projects/opengl/src/event/Event.cpp",
+  "output": "CMakeFiles/EngineLibrary.dir/src/event/Event.cpp.o"
+},
+{
+  "directory": "/home/user/projects/opengl/build",
   "command": "/usr/sbin/c++  -I/home/user/projects/opengl/./src -Wall -Wextra -o CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o -c /home/user/projects/opengl/src/graphics/GLVertexArray.cpp",
   "file": "/home/user/projects/opengl/src/graphics/GLVertexArray.cpp",
   "output": "CMakeFiles/EngineLibrary.dir/src/graphics/GLVertexArray.cpp.o"

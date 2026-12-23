@@ -25,7 +25,9 @@ public:
 };
 
 struct TimerEvent : public rona::EventInterface {
-  
+  int x{};
+
+  TimerEvent(int p_x) : x(p_x) {}
 };
 
 auto main(int argc, char** argv) -> int {
@@ -40,16 +42,17 @@ auto main(int argc, char** argv) -> int {
 
   auto& dispatcher = rona::EventDispatcher::Instance();
 
-  auto listener = dispatcher.On<TimerEvent>([](const auto& e){
-      Logger::Info("On event callback.");
+  auto keyListener = dispatcher.On<rona::KeyEvent>([](){
+      const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::KeyEvent>();
+      Logger::Info("Key event. {}", e->key);
+      });
+  auto mousePos = dispatcher.On<rona::MousePosEvent>([](){
+      const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::MousePosEvent>();
+      Logger::Info("MousePosEvent: {}, {}.", e->x, e->y);
       });
 
-  dispatcher.Dispatch(TimerEvent());
-
-  dispatcher.Process();
 
 
-  return 0;
   try {
     auto engine = rona::CreateEngine(config);
     engine.GetWindow()->SetSwapInterval(0);

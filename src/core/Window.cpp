@@ -51,7 +51,7 @@ Window::Window(const WindowConfig& config) {
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, config.version_major);
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, config.version_minor);
   glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
-  glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
+  glfwWindowHint(GLFW_VISIBLE, GLFW_TRUE);
   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_ANY_PROFILE);
 
   GLFWwindow* window = glfwCreateWindow(config.width, config.height, config.title.c_str(), NULL, NULL);

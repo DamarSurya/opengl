@@ -2,8 +2,6 @@ main: \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/Scrt1.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crti.o \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o \
-  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libasan_preinit.o \
-  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libasan.so \
   CMakeFiles/main.dir/main.cpp.o \
   libEngineLibrary.a \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libGL.so \
@@ -52,10 +50,6 @@ main: \
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crti.o:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/libasan_preinit.o:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libasan.so:
 
 CMakeFiles/main.dir/main.cpp.o:
 

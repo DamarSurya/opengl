@@ -14,6 +14,10 @@
 
 #include "scene/SceneInterface.hpp"
 
+#include "event/EventInterface.hpp"
+#include "event/Event.hpp"
+#include "event/EventDispatcher.hpp"
+
 #include "graphics/GLBuffer.hpp"
 #include "graphics/GLProgram.hpp"
 #include "graphics/GLShader.hpp"

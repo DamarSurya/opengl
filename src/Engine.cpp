@@ -31,7 +31,11 @@ auto Engine::Run() -> void {
     throw Exception("Engine::Run(): Failed to run, scene is not set.");
   if (!Time::Instance().WasInit())
     throw Exception("Engine::Run(): Time have not been initialized.");
+  if (!Event::Instance().WasInit()) 
+    throw Exception("Engine::Run(): Event handle have not been initialized.");
   auto window_handle = static_cast<GLFWwindow*>(this->_impl->window.GetHandle());
+  auto& event = Event::Instance();
+  auto& dispatcher = EventDispatcher::Instance();
 
   double currentFrameTime{1.0};
   double lastFPSTime = GetTime();
@@ -40,7 +44,8 @@ auto Engine::Run() -> void {
   while (!glfwWindowShouldClose(window_handle)) {
     double startFrameTime = GetTime();
     {
-      glfwPollEvents();
+      event.PollEvents();
+      dispatcher.Process();
 
       this->_current_scene->Update(0);
       this->_current_scene->Render();
@@ -109,6 +114,9 @@ Engine::Engine(const WindowConfig& window_config) {
   if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
     throw Exception("Failed to load glad.");
   glViewport(0, 0, window_config.width, window_config.height);
+  
+  Event::Instance().Init(&this->_impl->window);
+
 };
 auto CreateEngine(const WindowConfig& window_config) -> Engine {
   return Engine::Create(window_config);

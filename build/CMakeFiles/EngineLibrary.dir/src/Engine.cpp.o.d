@@ -292,6 +292,16 @@ CMakeFiles/EngineLibrary.dir/src/Engine.cpp.o: \
  /home/user/projects/opengl/src/WindowConfig.hpp \
  /home/user/projects/opengl/src/core/Window.hpp \
  /home/user/projects/opengl/src/scene/SceneInterface.hpp \
+ /home/user/projects/opengl/src/event/EventInterface.hpp \
+ /usr/include/c++/16/typeindex \
+ /home/user/projects/opengl/src/event/Event.hpp \
+ /home/user/projects/opengl/src/event/KeyEvent.hpp \
+ /home/user/projects/opengl/src/event/MousePosEvent.hpp \
+ /home/user/projects/opengl/src/event/EventDispatcher.hpp \
+ /usr/include/c++/16/queue /usr/include/c++/16/deque \
+ /usr/include/c++/16/bits/stl_deque.h /usr/include/c++/16/bits/deque.tcc \
+ /usr/include/c++/16/bits/stl_queue.h \
+ /home/user/projects/opengl/src/event/EventDispatcher.inl \
  /home/user/projects/opengl/src/graphics/GLBuffer.hpp \
  /home/user/projects/opengl/./src/glad/glad.h \
  /home/user/projects/opengl/src/graphics/GLProgram.hpp \
