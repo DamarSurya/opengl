@@ -1,5 +1,6 @@
 #pragma once
 #include "GLProgram.hpp"
+#include "glm/mat4x4.hpp"
 
 namespace rona {
 class ShaderProgram {
@@ -16,6 +17,8 @@ public:
   auto Load(const char* const* vs_source, const char* const* fs_source) -> void;
 
   auto Use() const noexcept -> void;
+  auto GetUniformLocation(std::string_view name) const noexcept -> int;
+  auto SetMat4(std::string_view name, const glm::mat4& mat) const noexcept -> void;
 
   ShaderProgram(const ShaderProgram& ) = delete;
   auto operator=(const ShaderProgram& ) = delete;

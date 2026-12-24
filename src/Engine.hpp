@@ -36,7 +36,7 @@ public:
   ~Engine();
   auto Destroy() -> void;
   auto Run() -> void;
-  auto SetScene(std::shared_ptr<SceneInterface> scene) -> void;
+  auto SetScene(SceneInterface* scene) -> void;
   auto SetFPSLimit(int fps_limit) -> void;
   auto SetExitKey(int key) -> void;
   auto Kill() -> void;
@@ -50,7 +50,7 @@ public:
 
 private:
   std::unique_ptr<Impl> _impl{nullptr};
-  std::shared_ptr<SceneInterface> _current_scene{nullptr};
+  SceneInterface* _current_scene{nullptr};
   int _exit_key{GLFW_KEY_ESCAPE};
   int _fps_limit{1};
   double _target_frame_time{0.0};

@@ -7,7 +7,13 @@ GLBuffer::~GLBuffer() {
 auto GLBuffer::Delete() noexcept -> void {
   if (!IsValid()) return;
   Logger::Debug("GLBuffer::Delete(): Deleting buffer. id: {}.", this->id);
+  glDeleteBuffers(1, &this->id);
+}
+auto GLBuffer::Gen() noexcept -> void {
+  Logger::Debug("GLBuffer::Gen(): Generating buffer object.");
+  this->Delete();
   glGenBuffers(1, &this->id);
+  Logger::Debug("GLBuffer::Gen(): Generated. ID: {}", this->id);
 }
 
 auto GLBuffer::Bind(::GLenum target) const noexcept -> void {

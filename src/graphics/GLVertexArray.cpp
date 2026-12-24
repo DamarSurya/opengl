@@ -23,6 +23,9 @@ auto GLVertexArray::Gen() noexcept -> void {
 auto GLVertexArray::Bind() const noexcept -> void {
   glBindVertexArray(this->id);
 }
+auto GLVertexArray::UnBind() const noexcept -> void {
+  glBindVertexArray(0);
+}
 auto GLVertexArray::IsValid() const noexcept -> bool { return this->id != 0; }
 
 

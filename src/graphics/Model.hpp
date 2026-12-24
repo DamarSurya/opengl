@@ -1,0 +1,33 @@
+#pragma once
+#include <string>
+#include <vector>
+#include <unordered_map>
+#include <glm/glm.hpp>
+#include "types/Types.hpp"
+
+#include <assimp/postprocess.h>
+#include <assimp/scene.h>
+
+namespace rona {
+
+
+class Mesh {
+public:
+  ui32 vao, vbo, ebo;
+  std::size_t num_vertices{0};
+  std::size_t num_indices{0};
+  bool has_faces{false};
+};
+
+class Model {
+public:
+  std::vector<Mesh> meshes;
+
+  Model() = default;
+
+  auto Load(const std::string& path, unsigned int importFlags) -> void;
+  auto ProcessScene(const aiScene* scene) -> void;
+  auto ProcessNode(const aiScene* scene, aiNode* node) -> void;
+  auto ProcessMesh(aiMesh* mesh) -> Mesh;
+};
+}

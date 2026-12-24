@@ -13,6 +13,7 @@ public:
   
   auto Gen() noexcept -> void;
   auto Bind() const noexcept -> void;
+  auto UnBind() const noexcept -> void;
   auto IsValid() const noexcept -> bool;
 
   GLVertexArray(const GLVertexArray& ) = delete;

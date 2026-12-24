@@ -1,16 +1,89 @@
 #include <iostream>
 
 #include "Engine.hpp"
-
 #include "event/EventDispatcher.hpp"
+
+#include "glad/glad.h"
+
+const float cubeVertices[] = {
+    // Positions          // Normals           // UVs       // Colors (RGB)
+    // Front face (+Z) - Red
+    -0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f,  0.0f, 0.0f,  1.0f, 0.2f, 0.2f,
+     0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f,  1.0f, 0.0f,  1.0f, 0.2f, 0.2f,
+     0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f,  1.0f, 1.0f,  1.0f, 0.2f, 0.2f,
+     0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f,  1.0f, 1.0f,  1.0f, 0.2f, 0.2f,
+    -0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f,  0.0f, 1.0f,  1.0f, 0.2f, 0.2f,
+    -0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f,  0.0f, 0.0f,  1.0f, 0.2f, 0.2f,
+
+    // Back face (-Z) - Cyan
+     0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f,  0.0f, 0.0f,  0.2f, 0.8f, 0.8f,
+    -0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f,  1.0f, 0.0f,  0.2f, 0.8f, 0.8f,
+    -0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f,  1.0f, 1.0f,  0.2f, 0.8f, 0.8f,
+    -0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f,  1.0f, 1.0f,  0.2f, 0.8f, 0.8f,
+     0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f,  0.0f, 1.0f,  0.2f, 0.8f, 0.8f,
+     0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f,  0.0f, 0.0f,  0.2f, 0.8f, 0.8f,
+
+    // Left face (-X) - Green
+    -0.5f, -0.5f, -0.5f,  -1.0f,  0.0f,  0.0f,  0.0f, 0.0f,  0.2f, 0.9f, 0.2f,
+    -0.5f, -0.5f,  0.5f,  -1.0f,  0.0f,  0.0f,  1.0f, 0.0f,  0.2f, 0.9f, 0.2f,
+    -0.5f,  0.5f,  0.5f,  -1.0f,  0.0f,  0.0f,  1.0f, 1.0f,  0.2f, 0.9f, 0.2f,
+    -0.5f,  0.5f,  0.5f,  -1.0f,  0.0f,  0.0f,  1.0f, 1.0f,  0.2f, 0.9f, 0.2f,
+    -0.5f,  0.5f, -0.5f,  -1.0f,  0.0f,  0.0f,  0.0f, 1.0f,  0.2f, 0.9f, 0.2f,
+    -0.5f, -0.5f, -0.5f,  -1.0f,  0.0f,  0.0f,  0.0f, 0.0f,  0.2f, 0.9f, 0.2f,
+
+    // Right face (+X) - Yellow
+     0.5f, -0.5f,  0.5f,   1.0f,  0.0f,  0.0f,  0.0f, 0.0f,  0.9f, 0.9f, 0.2f,
+     0.5f, -0.5f, -0.5f,   1.0f,  0.0f,  0.0f,  1.0f, 0.0f,  0.9f, 0.9f, 0.2f,
+     0.5f,  0.5f, -0.5f,   1.0f,  0.0f,  0.0f,  1.0f, 1.0f,  0.9f, 0.9f, 0.2f,
+     0.5f,  0.5f, -0.5f,   1.0f,  0.0f,  0.0f,  1.0f, 1.0f,  0.9f, 0.9f, 0.2f,
+     0.5f,  0.5f,  0.5f,   1.0f,  0.0f,  0.0f,  0.0f, 1.0f,  0.9f, 0.9f, 0.2f,
+     0.5f, -0.5f,  0.5f,   1.0f,  0.0f,  0.0f,  0.0f, 0.0f,  0.9f, 0.9f, 0.2f,
+
+    // Top face (+Y) - Blue
+    -0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f,  0.0f, 0.0f,  0.2f, 0.4f, 1.0f,
+     0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f,  1.0f, 0.0f,  0.2f, 0.4f, 1.0f,
+     0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f,  1.0f, 1.0f,  0.2f, 0.4f, 1.0f,
+     0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f,  1.0f, 1.0f,  0.2f, 0.4f, 1.0f,
+    -0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f,  0.0f, 1.0f,  0.2f, 0.4f, 1.0f,
+    -0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f,  0.0f, 0.0f,  0.2f, 0.4f, 1.0f,
+
+    // Bottom face (-Y) - Magenta
+    -0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f,  0.0f, 0.0f,  0.9f, 0.2f, 0.9f,
+     0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f,  1.0f, 0.0f,  0.9f, 0.2f, 0.9f,
+     0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f,  1.0f, 1.0f,  0.9f, 0.2f, 0.9f,
+     0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f,  1.0f, 1.0f,  0.9f, 0.2f, 0.9f,
+    -0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f,  0.0f, 1.0f,  0.9f, 0.2f, 0.9f,
+    -0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f,  0.0f, 0.0f,  0.9f, 0.2f, 0.9f
+};
+
 
 class World : public rona::SceneInterface {
 public:
+  rona::GLVertexArray vao;
+  rona::GLBuffer vbo;
   rona::ShaderProgram shader;
 
   World() = default;
   auto InitScene() -> void override {
     shader.Load("res/shaders/trig/vs.glsl", "res/shaders/trig/fs.glsl");
+
+    vao.Gen();
+    vbo.Gen();
+
+    vao.Bind();
+    vbo.Bind(GL_ARRAY_BUFFER);
+    vbo.BufferData(GL_ARRAY_BUFFER, sizeof(cubeVertices), cubeVertices, GL_STATIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glEnableVertexAttribArray(1);
+    glEnableVertexAttribArray(2);
+    glEnableVertexAttribArray(3);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 11, (void*)0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 11, (void*)(sizeof(float) * 3));
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 11, (void*)(sizeof(float) * 6));
+    glVertexAttribPointer(3, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 11, (void*)(sizeof(float) * 8));
+
+  
+    glBindVertexArray(0);
   }
   auto Update(double dt) noexcept -> void override {
     static auto t = rona::GetTime();
@@ -24,6 +97,15 @@ public:
 
     glClear(GL_COLOR_BUFFER_BIT);
     glClearColor(0, 0, 0, 1);
+
+    this->shader.Use();
+    this->vao.Bind();
+    glDrawArrays(GL_TRIANGLES, 0, 36);
+
+  }
+
+  ~World() {
+    Logger::Debug("~World()");
   }
 };
 
@@ -56,10 +138,11 @@ auto main(int argc, char** argv) -> int {
     engine.GetWindow()->SetSwapInterval(0);
     engine.SetFPSLimit(180);
 
-    auto main_scene = rona::CreateScene<World>();
+    auto main_scene = World();
 
-    engine.SetScene(main_scene);
+    engine.SetScene(&main_scene);
     engine.Run();
+
 
   } catch (const std::exception& e) {
     Logger::Critical(e.what());

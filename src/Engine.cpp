@@ -20,8 +20,6 @@ auto Engine::Destroy() -> void {
   if (this->_impl == nullptr)
     return;
   Logger::Debug("Engine::Destroy(): Destroying engine...");
-  this->_impl->window.Destroy();
-  glfwTerminate();
   this->_impl.reset();
   Logger::Debug("Engine::Destroy(): Engine destroyed.");
 }
@@ -69,7 +67,7 @@ auto Engine::Run() -> void {
     glfwSwapBuffers(window_handle);
   }
 }
-auto Engine::SetScene(std::shared_ptr<SceneInterface> scene) -> void {
+auto Engine::SetScene(SceneInterface* scene) -> void {
   if (scene->_enginePtr == nullptr) {
     scene->_enginePtr = this;
     try {

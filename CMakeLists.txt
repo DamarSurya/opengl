@@ -81,4 +81,6 @@ target_link_libraries(main PRIVATE
   glfw
   fmt
 
+  -fsanitize=address
+  -g
 )

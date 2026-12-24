@@ -10,6 +10,7 @@ public:
   GLBuffer() = default;
   ~GLBuffer();
   auto Delete() noexcept -> void;
+  auto Gen() noexcept -> void;
 
   auto Bind(::GLenum target) const noexcept -> void;
   auto BufferData(::GLenum target, std::size_t size, const void* data, ::GLenum usage) const noexcept -> void;

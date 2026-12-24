@@ -3,6 +3,7 @@
 #include <sstream>
 #include <filesystem>
 
+#include <glm/gtc/type_ptr.hpp>
 #include "GLShader.hpp"
 #include "error/Exception.hpp"
 #include "logger/Logger.hpp"
@@ -53,4 +54,13 @@ auto ShaderProgram::Load(const char* const* vs_source, const char* const* fs_sou
 auto ShaderProgram::Use() const noexcept -> void {
   glUseProgram(this->program.id);
 }
+auto ShaderProgram::GetUniformLocation(std::string_view name) const noexcept -> int {
+  int loc = glGetUniformLocation(this->program.id, name.data());
+  if (loc == -1) Logger::Critical("GetUniformLocation(): Couldn't find uniform location. Name: {}.", name);
+  return loc;
+}
+auto ShaderProgram::SetMat4(std::string_view name, const glm::mat4& mat) const noexcept -> void {
+  glUniformMatrix4fv(this->GetUniformLocation(name), 1, GL_FALSE, glm::value_ptr(mat));
+}
+
 } // namespace rona

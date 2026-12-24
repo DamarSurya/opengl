@@ -97,8 +97,11 @@ auto Event::OnKey(GLFWwindow*, int key, int scancode, int action, int mod) -> vo
 }
 auto Event::OnCursorPos(GLFWwindow*, double x, double y) -> void {
   auto& e = GetEvent();
-  e._mouse_pos.x = x;
-  e._mouse_pos.y = y;
+  auto& m = e._mouse_pos;
+  m.xrel = m.x - x;
+  m.yrel = m.y - y;
+  m.x = x;
+  m.y = y;
   EventDispatcher::Instance().Dispatch(e._mouse_pos);
 }
 auto Event::OnMouseButton(GLFWwindow*, int button, int action, int mods) -> void {
