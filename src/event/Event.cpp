@@ -1,7 +1,9 @@
 #include "Event.hpp"
-#include "core/Window.hpp"
 #include "EventDispatcher.hpp"
+#include "core/Window.hpp"
 namespace rona {
+
+static auto TranslateGLFWAction(int action) noexcept -> KeyState;
 
 auto Event::Instance() -> Event& {
   static auto obj = Event();
@@ -16,18 +18,68 @@ auto Event::Init(const Window* window) -> void {
   Logger::Debug("Event::Init(): Setting cursor pos callback.");
   glfwSetCursorPosCallback(window_handle, OnCursorPos);
 
+  Logger::Debug("Event::Init(): Setting mouse button callback.");
+  glfwSetMouseButtonCallback(window_handle, OnMouseButton);
+
+  Logger::Debug("Event::Init(): Setting scroll callback.");
+  glfwSetScrollCallback(window_handle, OnScroll);
+
   this->_was_init = true;
 }
 auto Event::PollEvents() -> void {
   for (auto& [id, key] : this->_keys) {
-    key.state = (key.state == KeyState::Pressed) ? KeyState::Down : (key.state == KeyState::Relased) ? KeyState::Up : key.state;
+    key.state = (key.state == KeyState::Pressed) ? KeyState::Down : (key.state == KeyState::Relased) ? KeyState::Up
+                                                                                                     : key.state;
   }
   glfwPollEvents();
-
 }
 
 auto Event::WasInit() const noexcept -> bool {
   return _was_init;
+}
+
+auto Event::GetKey(int key) const noexcept -> KeyEvent {
+  return this->_keys[key];
+}
+auto Event::IsKeyUp(int key) const noexcept -> bool {
+  auto k = this->GetKey(key);
+  return k.state == KeyState::Up || k.state == KeyState::Relased;
+}
+auto Event::IsKeyPressed(int key) const noexcept -> bool {
+  return this->GetKey(key).state == KeyState::Pressed;
+}
+auto Event::IsKeyDown(int key) const noexcept -> bool {
+  auto k = this->GetKey(key);
+  return k.state == KeyState::Down || k.state == KeyState::Pressed;
+}
+auto Event::IsKeyRelesed(int key) const noexcept -> bool {
+  return this->GetKey(key).state == KeyState::Relased;
+}
+
+auto Event::GetCursorPos() const noexcept -> CursorPosEvent {
+  return this->_mouse_pos;
+}
+
+auto Event::GetButton(int button) const noexcept -> MouseButtonEvent {
+  return this->_buttons[button];
+}
+auto Event::IsButtonUp(int button) const noexcept -> bool {
+  auto b = this->GetButton(button);
+  return b.state == KeyState::Up || b.state == KeyState::Relased;
+}
+auto Event::IsButtonPressed(int button) const noexcept -> bool {
+  return this->GetButton(button).state == KeyState::Pressed;
+}
+auto Event::IsButtonDown(int button) const noexcept -> bool {
+  auto b = this->GetButton(button);
+  return b.state == KeyState::Down || b.state == KeyState::Pressed;
+}
+auto Event::IsButtonReleased(int button) const noexcept -> bool {
+  return this->GetButton(button).state == KeyState::Relased;
+}
+
+auto Event::GetScroll() const noexcept -> ScrollEvent {
+  return this->_mouse_scroll;
 }
 
 auto Event::OnKey(GLFWwindow* window, int key, int scancode, int action, int mod) -> void {
@@ -36,15 +88,43 @@ auto Event::OnKey(GLFWwindow* window, int key, int scancode, int action, int mod
   k.key = key;
   k.mod = mod;
   k.scancode = scancode;
-  k.state = (action == GLFW_PRESS) ? KeyState::Pressed : (action == GLFW_RELEASE) ? KeyState::Relased : (action == GLFW_REPEAT) ? KeyState::Down : KeyState::Up;
+  k.state = TranslateGLFWAction(action);
   EventDispatcher::Instance().Dispatch<rona::KeyEvent&>(k);
 }
 auto Event::OnCursorPos(GLFWwindow* window, double x, double y) -> void {
-  auto& e = GetEvent(); 
+  auto& e = GetEvent();
   e._mouse_pos.x = x;
   e._mouse_pos.y = y;
   EventDispatcher::Instance().Dispatch(e._mouse_pos);
 }
+auto Event::OnMouseButton(GLFWwindow* window, int button, int action, int mods) -> void {
+  auto& e = GetEvent();
+  auto& b = e._buttons[button];
+  b.button = button;
+  b.mods = mods;
+  b.state = TranslateGLFWAction(action);
+  EventDispatcher::Instance().Dispatch(b);
+}
+auto Event::OnScroll(GLFWwindow* window, double xoffset, double yoffset) -> void {
+  auto& e = GetEvent();
+  auto& scroll = e._mouse_scroll;
+  scroll.xoffset = xoffset;
+  scroll.yoffset = yoffset;
+  EventDispatcher::Instance().Dispatch(scroll);
+}
 
 auto GetEvent() -> Event& { return Event::Instance(); }
+
+static auto TranslateGLFWAction(int action) noexcept -> KeyState {
+  switch (action) {
+  case GLFW_PRESS:
+    return KeyState::Pressed;
+  case GLFW_RELEASE:
+    return KeyState::Relased;
+  case GLFW_REPEAT:
+    return KeyState::Down;
+  }
+  return KeyState::Up;
+}
+
 } // namespace rona

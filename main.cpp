@@ -39,15 +39,18 @@ auto main(int argc, char** argv) -> int {
   config.height = 400;
   config.version_major = 3;
   config.version_minor = 3;
+  config.SetHint(GLFW_RESIZABLE, GLFW_FALSE);
+  config.SetHint(GLFW_VISIBLE, GLFW_TRUE);
 
   auto& dispatcher = rona::EventDispatcher::Instance();
 
   auto keyListener = dispatcher.On<rona::KeyEvent>([](){
       const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::KeyEvent>();
       Logger::Info("Key event. {}", e->key);
+
       });
-  auto mousePos = dispatcher.On<rona::MousePosEvent>([](){
-      const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::MousePosEvent>();
+  auto mousePos = dispatcher.On<rona::CursorPosEvent>([](){
+      const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::CursorPosEvent>();
       Logger::Info("MousePosEvent: {}, {}.", e->x, e->y);
       });
 

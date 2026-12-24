@@ -5,6 +5,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(glfw3 REQUIRED)
 
+set(CMAKE_CXX_STANDARD 23)
 add_compile_options(-Wall -Wextra)
 
 add_library(EngineLibrary)

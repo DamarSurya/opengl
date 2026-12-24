@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/user/projects/opengl/build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
