@@ -6,29 +6,27 @@
 
 class World : public rona::SceneInterface {
 public:
+  rona::ShaderProgram shader;
+
   World() = default;
-  auto InitScene() -> void override {}
+  auto InitScene() -> void override {
+    shader.Load("res/shaders/trig/vs.glsl", "res/shaders/trig/fs.glsl");
+  }
   auto Update(double dt) noexcept -> void override {
     static auto t = rona::GetTime();
-    
+
     if (rona::GetTime() - t > 1.0) {
       Logger::Debug("FPS: {}, deltatime: {}.", rona::GetFPS(), rona::GetFrameTime());
       t = rona::GetTime();
     }
   }
   auto Render() noexcept -> void override {
-    
+
     glClear(GL_COLOR_BUFFER_BIT);
     glClearColor(0, 0, 0, 1);
-    
   }
 };
 
-struct TimerEvent : public rona::EventInterface {
-  int x{};
-
-  TimerEvent(int p_x) : x(p_x) {}
-};
 
 auto main(int argc, char** argv) -> int {
   spdlog::set_level(spdlog::level::debug);
@@ -44,17 +42,14 @@ auto main(int argc, char** argv) -> int {
 
   auto& dispatcher = rona::EventDispatcher::Instance();
 
-  auto keyListener = dispatcher.On<rona::KeyEvent>([](){
-      const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::KeyEvent>();
-      Logger::Info("Key event. {}", e->key);
-
-      });
-  auto mousePos = dispatcher.On<rona::CursorPosEvent>([](){
-      const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::CursorPosEvent>();
-      Logger::Info("MousePosEvent: {}, {}.", e->x, e->y);
-      });
-
-
+  auto keyListener = dispatcher.On<rona::KeyEvent>([]() {
+    const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::KeyEvent>();
+    Logger::Info("Key event. {}", e->key);
+  });
+  auto mousePos = dispatcher.On<rona::CursorPosEvent>([]() {
+    const auto e = rona::GetEventDispatcher().GetCurrentEvent<rona::CursorPosEvent>();
+    Logger::Info("MousePosEvent: {}, {}.", e->x, e->y);
+  });
 
   try {
     auto engine = rona::CreateEngine(config);

@@ -31,11 +31,15 @@ auto Event::PollEvents() -> void {
     key.state = (key.state == KeyState::Pressed) ? KeyState::Down : (key.state == KeyState::Relased) ? KeyState::Up
                                                                                                      : key.state;
   }
+  for (auto& [id, button] : this->_buttons) {
+    button.state = (button.state == KeyState::Pressed) ? KeyState::Down : (button.state == KeyState::Relased) ? KeyState::Up : button.state;
+  }
+
   glfwPollEvents();
 }
 
 auto Event::WasInit() const noexcept -> bool {
-  return _was_init;
+  return this->_was_init;
 }
 
 auto Event::GetKey(int key) const noexcept -> KeyEvent {
@@ -82,7 +86,7 @@ auto Event::GetScroll() const noexcept -> ScrollEvent {
   return this->_mouse_scroll;
 }
 
-auto Event::OnKey(GLFWwindow* window, int key, int scancode, int action, int mod) -> void {
+auto Event::OnKey(GLFWwindow*, int key, int scancode, int action, int mod) -> void {
   auto& e = Event::Instance();
   auto& k = e._keys[key];
   k.key = key;
@@ -91,13 +95,13 @@ auto Event::OnKey(GLFWwindow* window, int key, int scancode, int action, int mod
   k.state = TranslateGLFWAction(action);
   EventDispatcher::Instance().Dispatch<rona::KeyEvent&>(k);
 }
-auto Event::OnCursorPos(GLFWwindow* window, double x, double y) -> void {
+auto Event::OnCursorPos(GLFWwindow*, double x, double y) -> void {
   auto& e = GetEvent();
   e._mouse_pos.x = x;
   e._mouse_pos.y = y;
   EventDispatcher::Instance().Dispatch(e._mouse_pos);
 }
-auto Event::OnMouseButton(GLFWwindow* window, int button, int action, int mods) -> void {
+auto Event::OnMouseButton(GLFWwindow*, int button, int action, int mods) -> void {
   auto& e = GetEvent();
   auto& b = e._buttons[button];
   b.button = button;
@@ -105,7 +109,7 @@ auto Event::OnMouseButton(GLFWwindow* window, int button, int action, int mods) 
   b.state = TranslateGLFWAction(action);
   EventDispatcher::Instance().Dispatch(b);
 }
-auto Event::OnScroll(GLFWwindow* window, double xoffset, double yoffset) -> void {
+auto Event::OnScroll(GLFWwindow*, double xoffset, double yoffset) -> void {
   auto& e = GetEvent();
   auto& scroll = e._mouse_scroll;
   scroll.xoffset = xoffset;

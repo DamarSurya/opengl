@@ -22,7 +22,7 @@ auto Engine::Destroy() -> void {
   Logger::Debug("Engine::Destroy(): Destroying engine...");
   this->_impl->window.Destroy();
   glfwTerminate();
-  _impl.reset();
+  this->_impl.reset();
   Logger::Debug("Engine::Destroy(): Engine destroyed.");
 }
 
@@ -41,11 +41,12 @@ auto Engine::Run() -> void {
   double lastFPSTime = GetTime();
   int fps{1};
   int fpsCounter{0};
-  while (!glfwWindowShouldClose(window_handle)) {
+  while (!this->_killed && !glfwWindowShouldClose(window_handle)) {
     double startFrameTime = GetTime();
     {
       event.PollEvents();
       dispatcher.Process();
+      if (event.IsKeyPressed(this->_exit_key)) this->Kill();
 
       this->_current_scene->Update(0);
       this->_current_scene->Render();
@@ -82,6 +83,12 @@ auto Engine::SetScene(std::shared_ptr<SceneInterface> scene) -> void {
 auto Engine::SetFPSLimit(int fps_limit) -> void { 
   this->_fps_limit = fps_limit; 
   this->_target_frame_time = 1000.0 / fps_limit;
+}
+auto Engine::SetExitKey(int key) -> void {
+  _exit_key = key;
+}
+auto Engine::Kill() -> void {
+  _killed = true;
 }
 
 auto Engine::GetWindow() const noexcept -> const Window* { return &this->_impl->window; }
