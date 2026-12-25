@@ -2,6 +2,9 @@
 #include <assimp/Importer.hpp>
 
 #include "error/Exception.hpp"
+#include "glad/glad.h"
+
+#include "logger/Logger.hpp"
 
 namespace rona {
 auto Model::Load(const std::string& path, unsigned int importFlags) -> void {
@@ -37,6 +40,10 @@ auto Model::ProcessMesh(aiMesh* mesh) -> void {
   std::vector<unsigned int> indices;
   unsigned int numVerts = mesh->mNumVertices;
   unsigned int numFaces = mesh->mNumFaces;
+  bool has_faces = mesh->HasFaces();
+  bool has_normals = mesh->HasNormals();
+  bool has_uvs = mesh->HasTextureCoords(0);
+  bool has_vertex_colors = mesh->HasVertexColors(0);
 
   for (unsigned int i{}; i < numVerts; ++i) {
     auto& pos = mesh->mVertices[i];
@@ -58,17 +65,71 @@ auto Model::ProcessMesh(aiMesh* mesh) -> void {
       vertices.emplace_back(uv.x);
       vertices.emplace_back(uv.y);
     }
-    
   }
-  
+  if (mesh->HasVertexColors(0)) {
+    for (unsigned int i{}; i < numVerts; ++i) {
+      auto& color = mesh->mColors[0][i];
+      vertices.emplace_back(color.r);
+      vertices.emplace_back(color.g);
+      vertices.emplace_back(color.b);
+      vertices.emplace_back(color.a);
+    }
+  }
+
   for (unsigned int faceIndex{}; faceIndex < mesh->mNumFaces; ++faceIndex) {
     auto& face = mesh->mFaces[faceIndex];
     for (unsigned int i{}; i < 3; ++i) {
       indices.emplace_back(face.mIndices[i]);
     }
   }
+
+  ui32 lastPointerOffset = 0;
+  ui32 vao, vbo, ebo{0};
+
+  glGenVertexArrays(1, &vao);
+  glGenBuffers(1, &vbo);
+
+  glBindVertexArray(vao);
+  glBindBuffer(GL_ARRAY_BUFFER, vbo);
+  glBufferData(GL_ARRAY_BUFFER, sizeof(float) * vertices.size(), vertices.data(), GL_STATIC_DRAW);
+  glEnableVertexAttribArray(0);
+  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 3, (void*)0);
+
+  if (has_normals) {
+    Logger::Debug("Has normals");
+    lastPointerOffset += numVerts * 3;
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 3, (void*)(sizeof(float) * lastPointerOffset));
+  }
+  if (has_uvs) {
+    Logger::Debug("Has uvs");
+    lastPointerOffset += numVerts * 2;
+    glEnableVertexAttribArray(2);
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (void*)(sizeof(float) * lastPointerOffset));
+  }
+  if (has_vertex_colors) {
+    Logger::Debug("Has color");
+    lastPointerOffset += numVerts * 4;
+    glEnableVertexAttribArray(3);
+    glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 4, (void*)(sizeof(float) * lastPointerOffset));
+  }
   
-  
+  if (has_faces) {
+    glGenBuffers(1, &ebo);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(unsigned int) * indices.size(), indices.data(), GL_STATIC_DRAW);
+  }
+
+  auto& m = meshes.emplace_back();
+  m.vao = vao;
+  m.vbo = vbo;
+  m.ebo = ebo;
+  m.num_vertices = numVerts;
+  m.num_indices = indices.size();
+  m.has_faces = has_faces;
+  m.has_normals = has_normals;
+  m.has_uvs = has_uvs;
+  m.has_vertex_colors = has_vertex_colors;
 
 }
 

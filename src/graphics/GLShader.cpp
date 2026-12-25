@@ -31,8 +31,8 @@ auto GLShader::Source(std::size_t count, const char* const* sources) noexcept ->
 auto GLShader::Compile() -> void {
   glCompileShader(this->id);
   if (GetShaderiv(this->id, GL_COMPILE_STATUS) == GL_FALSE) {
-    this->Delete();
-    throw Exception("GLShader::Compile(): Failed to compile shader. id: {}.", this->id);
+    Logger::Critical(GetInfoLog());
+    throw Exception("GLShader::Compile(): Failed to compile shader. id: {}, Error: {}", this->id, GetInfoLog());
   }
 }
 

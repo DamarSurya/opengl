@@ -1,24 +1,33 @@
 #include "CameraOrbital.hpp"
 #include "event/Event.hpp"
 
+#include "glm/gtc/matrix_transform.hpp"
+
 namespace rona {
 
+auto CameraOrbital::Update() -> void {
+  this->HandleRotation();
+}
 auto CameraOrbital::HandleRotation() -> void {
  
   auto motion = GetEvent().GetCursorPos();
 
-  yaw += motion.xrel * sensitivity;
-  pitch += -motion.yrel * sensitivity;
+  this->yaw += motion.xrel * this->sensitivity;
+  this->pitch += -motion.yrel * this->sensitivity;
 
-  pitch = glm::clamp(pitch, -89.0f, 89.0f);
+  this->pitch = glm::clamp(this->pitch, -89.0f, 89.0f);
 
   float ry = glm::radians(yaw);
   float rp = glm::radians(pitch);
 
-  glm::vec3 vector;
-  vector.x = glm::cos(ry);
-  vector.z = glm::sin(ry);
+  glm::vec3 direction;
+  direction.x = glm::cos(ry) * glm::cos(rp);
+  direction.y = glm::sin(rp);
+  direction.z = glm::sin(ry) * glm::cos(rp);
 
-  pos += vector;
+  this->pos = this->target + direction * this->radius;
 }
+
+auto CameraOrbital::GetViewMatrix() const noexcept -> glm::mat4 { return glm::lookAtRH(this->pos, this->target, this->up); }
+
 } // namespace rona

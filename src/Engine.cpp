@@ -73,7 +73,8 @@ auto Engine::SetScene(SceneInterface* scene) -> void {
     try {
       scene->InitScene();
     } catch (const std::exception& e) {
-      throw e;
+      Logger::Critical(e.what());
+      throw;
     }
     this->_current_scene = scene;
   }

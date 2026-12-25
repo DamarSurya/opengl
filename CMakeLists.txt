@@ -29,6 +29,8 @@ target_sources(EngineLibrary
   ./src/graphics/GLProgram.cpp
   ./src/graphics/ShaderProgram.cpp
 
+  ./src/camera/CameraOrbital.cpp
+  ./src/graphics/Model.cpp
 
   PUBLIC
   FILE_SET headers
@@ -80,6 +82,7 @@ target_link_libraries(main PRIVATE
   GL 
   glfw
   fmt
+  assimp
 
   -fsanitize=address
   -g

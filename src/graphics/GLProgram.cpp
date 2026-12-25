@@ -33,8 +33,7 @@ auto GLProgram::AttachShader(const GLShader* shader) noexcept -> void {
 auto GLProgram::Link() -> void {
   glLinkProgram(this->id);
   if (GetProgramiv(this->id, GL_LINK_STATUS) == GL_FALSE) {
-    this->Delete();
-    throw Exception("GLProgram::Link(): Failed to link program. id: {}.", this->id);
+    throw Exception("GLProgram::Link(): Failed to link program. id: {}, Error: {}", this->id, this->GetInfoLog());
   }
 }
 

@@ -11,6 +11,6 @@ public:
   template <typename... Args>
   Exception(fmt::format_string<Args...> fmt, Args&&... args) : msg(fmt::format(fmt, std::forward<Args>(args)...)) {}
   
-  auto what() const noexcept -> const char* { return msg.c_str(); }
+  auto what() const noexcept -> const char* override { return msg.c_str(); }
 };
 }

@@ -9,7 +9,7 @@ class GLShader {
 public:
   ui32 id{0};
   
-  static constexpr std::size_t INFO_LOG_BUFFER_SIZE = 512;
+  static constexpr std::size_t INFO_LOG_BUFFER_SIZE = 1024;
   GLShader() = default;
   ~GLShader() noexcept;
   auto Delete() noexcept -> void;

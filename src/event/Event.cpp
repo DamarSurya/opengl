@@ -34,6 +34,8 @@ auto Event::PollEvents() -> void {
   for (auto& [id, button] : this->_buttons) {
     button.state = (button.state == KeyState::Pressed) ? KeyState::Down : (button.state == KeyState::Relased) ? KeyState::Up : button.state;
   }
+  this->_mouse_pos.xrel = 0.0;
+  this->_mouse_pos.yrel = 0.0;
 
   glfwPollEvents();
 }

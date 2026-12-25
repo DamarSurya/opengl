@@ -9,7 +9,7 @@ public:
   glm::vec3 pos;
   glm::vec3 up;
   glm::vec3 target;
-  float radius{0};
+  float radius{1};
   float yaw{90.0f};
   float pitch{0};
   float sensitivity{0.1f};
@@ -19,6 +19,7 @@ public:
   auto Update() -> void;
 
   auto HandleRotation() -> void;
+  auto GetViewMatrix() const noexcept -> glm::mat4;
 };
 
 } // namespace rona
