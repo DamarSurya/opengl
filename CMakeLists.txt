@@ -23,20 +23,23 @@ target_sources(EngineLibrary
 
   ./src/event/Event.cpp
 
-  ./src/graphics/GLVertexArray.cpp
-  ./src/graphics/GLBuffer.cpp
-  ./src/graphics/GLShader.cpp
-  ./src/graphics/GLProgram.cpp
+  ./src/graphics/gl/GLVertexArray.cpp
+  ./src/graphics/gl/GLBuffer.cpp
+  ./src/graphics/gl/GLShader.cpp
+  ./src/graphics/gl/GLProgram.cpp
   ./src/graphics/ShaderProgram.cpp
 
   ./src/camera/CameraOrbital.cpp
   ./src/graphics/Model.cpp
+  ./src/resource/Loader_Model.cpp
+  ./src/resource/Loader_ShaderProgram.cpp
 
   PUBLIC
   FILE_SET headers
   TYPE HEADERS
   BASE_DIRS
   ./src/
+  ./lib/math/include/
   FILES
   
   ./src/Engine.hpp
@@ -61,14 +64,12 @@ target_sources(EngineLibrary
   ./src/event/KeyEvent.hpp
 
 
-  ./src/graphics/GLVertexArray.hpp
-  ./src/graphics/GLBuffer.hpp
-  ./src/graphics/GLShader.hpp
-  ./src/graphics/GLProgram.hpp
+  ./src/graphics/gl/GLVertexArray.hpp
+  ./src/graphics/gl/GLBuffer.hpp
+  ./src/graphics/gl/GLShader.hpp
+  ./src/graphics/gl/GLProgram.hpp
   ./src/graphics/ShaderProgram.hpp
   
-  
-
 )
 
 add_executable(main
@@ -76,6 +77,9 @@ add_executable(main
   ./main.cpp
 )
 
+target_include_directories(main PRIVATE
+  "./lib/math/include/"
+)
 
 target_link_libraries(main PRIVATE
   EngineLibrary
@@ -83,6 +87,7 @@ target_link_libraries(main PRIVATE
   glfw
   fmt
   assimp
+  xxhash
 
   -fsanitize=address
   -g

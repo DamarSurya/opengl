@@ -11,6 +11,8 @@ auto Event::Instance() -> Event& {
 }
 auto Event::Init(const Window* window) -> void {
   auto window_handle = static_cast<GLFWwindow*>(window->GetHandle());
+  glfwGetCursorPos(window_handle, &this->_mouse_pos.x, &this->_mouse_pos.y);
+  
 
   Logger::Debug("Event::Init(): Setting key callback.");
   glfwSetKeyCallback(window_handle, OnKey);
@@ -36,6 +38,8 @@ auto Event::PollEvents() -> void {
   }
   this->_mouse_pos.xrel = 0.0;
   this->_mouse_pos.yrel = 0.0;
+  this->_mouse_scroll.xoffset = 0.0;
+  this->_mouse_scroll.yoffset = 0.0;
 
   glfwPollEvents();
 }

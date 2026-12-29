@@ -7,28 +7,36 @@
 #include "logger/Logger.hpp"
 
 namespace rona {
+
+Model::Model(const std::string& path, unsigned int importFlags) {
+  Load(path, importFlags);
+}
 auto Model::Load(const std::string& path, unsigned int importFlags) -> void {
   auto importer = Assimp::Importer();
   auto scene = importer.ReadFile(path.data(), importFlags);
-  if (scene == nullptr || scene->mFlags == AI_SCENE_FLAGS_INCOMPLETE)
+  if (scene == nullptr || scene->mFlags == AI_SCENE_FLAGS_INCOMPLETE) {
     throw Exception("Model: Failed to load scene.");
+  }
 
+  Logger::Debug("Processing scene.");
   this->ProcessScene(scene);
 }
 auto Model::ProcessScene(const aiScene* scene) -> void {
   auto root_node = scene->mRootNode;
 
+  Logger::Debug("Processing node.");
   this->ProcessNode(scene, root_node);
 }
 auto Model::ProcessNode(const aiScene* scene, aiNode* node) -> void {
   if (node->mNumMeshes > 0) {
     for (unsigned int i{}; i < node->mNumMeshes; ++i) {
+      Logger::Debug("Processing mesh.");
       this->ProcessMesh(scene->mMeshes[node->mMeshes[i]]);
     }
   }
-
   // recursive
   for (unsigned int i{}; i < node->mNumChildren; ++i) {
+    Logger::Debug("Processing node.");
     this->ProcessNode(scene, node->mChildren[i]);
   }
 }
@@ -94,27 +102,29 @@ auto Model::ProcessMesh(aiMesh* mesh) -> void {
   glBufferData(GL_ARRAY_BUFFER, sizeof(float) * vertices.size(), vertices.data(), GL_STATIC_DRAW);
   glEnableVertexAttribArray(0);
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 3, (void*)0);
+  lastPointerOffset += numVerts * 3;
 
   if (has_normals) {
     Logger::Debug("Has normals");
-    lastPointerOffset += numVerts * 3;
     glEnableVertexAttribArray(1);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 3, (void*)(sizeof(float) * lastPointerOffset));
+    lastPointerOffset += numVerts * 3;
   }
   if (has_uvs) {
     Logger::Debug("Has uvs");
-    lastPointerOffset += numVerts * 2;
     glEnableVertexAttribArray(2);
     glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 2, (void*)(sizeof(float) * lastPointerOffset));
+    lastPointerOffset += numVerts * 2;
   }
   if (has_vertex_colors) {
     Logger::Debug("Has color");
-    lastPointerOffset += numVerts * 4;
     glEnableVertexAttribArray(3);
     glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 4, (void*)(sizeof(float) * lastPointerOffset));
+    lastPointerOffset += numVerts * 4;
   }
   
   if (has_faces) {
+    Logger::Debug("Num indices {}", indices.size());
     glGenBuffers(1, &ebo);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(unsigned int) * indices.size(), indices.data(), GL_STATIC_DRAW);

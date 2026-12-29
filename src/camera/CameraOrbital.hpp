@@ -1,25 +1,32 @@
 #pragma once
-#include <glm/glm.hpp>
 
+#include "math/math.hpp"
 #include "CameraInterface.hpp"
 
 namespace rona {
 class CameraOrbital : public CameraInterface {
 public:
-  glm::vec3 pos;
-  glm::vec3 up;
-  glm::vec3 target;
+  math::vector3 pos{};
+  math::vector3 up{};
+  math::vector3 target{};
   float radius{1};
   float yaw{90.0f};
-  float pitch{0};
+  float pitch{45.0f};
+  float zoomSpeed{0.5f};
   float sensitivity{0.1f};
 
   CameraOrbital() = default;
+  CameraOrbital(float p_radius, const math::vector3& p_target, const math::vector3& p_up) {
+    this->radius = p_radius;
+    this->target = p_target;
+    this->up = p_up;
+
+  }
 
   auto Update() -> void;
 
   auto HandleRotation() -> void;
-  auto GetViewMatrix() const noexcept -> glm::mat4;
+  auto GetViewMatrix() const noexcept -> math::matrix4;
 };
 
 } // namespace rona

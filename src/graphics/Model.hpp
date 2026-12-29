@@ -2,14 +2,14 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
-#include <glm/glm.hpp>
 #include "types/Types.hpp"
 
 #include <assimp/postprocess.h>
 #include <assimp/scene.h>
 
-namespace rona {
+#include "resource/ResourceInterface.hpp"
 
+namespace rona {
 
 class Mesh {
 public:
@@ -22,15 +22,19 @@ public:
   bool has_vertex_colors{false};
 };
 
-class Model {
+class Model : public ResourceInterface {
 public:
   std::vector<Mesh> meshes;
 
   Model() = default;
+  Model(const std::string& path, unsigned int importFlags);
+
 
   auto Load(const std::string& path, unsigned int importFlags) -> void;
   auto ProcessScene(const aiScene* scene) -> void;
   auto ProcessNode(const aiScene* scene, aiNode* node) -> void;
   auto ProcessMesh(aiMesh* mesh) -> void;
+
+  
 };
 }

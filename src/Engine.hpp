@@ -18,11 +18,16 @@
 #include "event/Event.hpp"
 #include "event/EventDispatcher.hpp"
 
-#include "graphics/GLBuffer.hpp"
-#include "graphics/GLProgram.hpp"
-#include "graphics/GLShader.hpp"
-#include "graphics/GLVertexArray.hpp"
+#include "graphics/gl/GLBuffer.hpp"
+#include "graphics/gl/GLProgram.hpp"
+#include "graphics/gl/GLShader.hpp"
+#include "graphics/gl/GLVertexArray.hpp"
+
 #include "graphics/ShaderProgram.hpp"
+
+#include "resource/ResourceManager.hpp"
+
+
 
 namespace rona {
 class Engine {

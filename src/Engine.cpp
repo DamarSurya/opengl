@@ -20,6 +20,7 @@ auto Engine::Destroy() -> void {
   if (this->_impl == nullptr)
     return;
   Logger::Debug("Engine::Destroy(): Destroying engine...");
+  ResourceManager::Instance().Destroy();
   this->_impl.reset();
   Logger::Debug("Engine::Destroy(): Engine destroyed.");
 }

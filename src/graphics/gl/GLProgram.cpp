@@ -1,9 +1,9 @@
 #include "GLProgram.hpp"
 #include <utility>
 
-#include "glad/glad.h"
-#include "graphics/GLShader.hpp"
 #include "error/Exception.hpp"
+#include "glad/glad.h"
+#include "graphics/gl/GLShader.hpp"
 #include "logger/Logger.hpp"
 
 namespace rona {
@@ -17,7 +17,8 @@ GLProgram::~GLProgram() noexcept {
   this->Delete();
 }
 auto GLProgram::Delete() noexcept -> void {
-  if (!IsValid()) return;
+  if (!IsValid())
+    return;
   Logger::Debug("GLProgram::Delete(): Deleting program. id: {}.", this->id);
   glDeleteProgram(std::exchange(this->id, 0));
 }
@@ -37,8 +38,7 @@ auto GLProgram::Link() -> void {
   }
 }
 
-
-auto GLProgram::Use() const noexcept -> void { 
+auto GLProgram::Use() const noexcept -> void {
   glUseProgram(this->id);
 }
 auto GLProgram::IsValid() const noexcept -> bool { return this->id != 0; }
@@ -47,4 +47,15 @@ auto GLProgram::GetInfoLog() const noexcept -> std::string {
   glGetProgramInfoLog(this->id, INFO_LOG_BUFFER_SIZE, NULL, buffer);
   return std::string(buffer);
 }
+
+GLProgram::GLProgram(GLProgram&& rhs) {
+  Delete();
+  id = std::exchange(rhs.id, 0);
+}
+auto GLProgram::operator=(GLProgram&& rhs) -> GLProgram& {
+  Delete();
+  id = std::exchange(rhs.id, 0);
+  return *this;
+}
+
 } // namespace rona
