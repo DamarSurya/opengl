@@ -1,7 +1,7 @@
 #pragma once
-#include "types/matrix_template.hpp"
-#include "types/vector_template.hpp"
-#include "types/quaternion_template.hpp"
+#include "matrix_template.hpp"
+#include "vector_template.hpp"
+#include "quaternion_template.hpp"
 
 namespace math {
 template <typename T, std::size_t Tsize>

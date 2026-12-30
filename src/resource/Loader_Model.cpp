@@ -6,9 +6,9 @@ namespace rona {
 auto LoadingInfo_Model::TypeIndex() const -> std::type_index {
   return typeid(Model);
 }
-auto Loader_Model::Load(std::unique_ptr<ResourceLoadingInfo> loadingInfo) -> std::unique_ptr<ResourceInterface> {
-  auto* info = static_cast<LoadingInfo_Model*>(loadingInfo.get());
+auto Loader_Model::Load(const ResourceLoadingInfo& loadingInfo) -> std::unique_ptr<ResourceInterface> {
+  const auto& info = static_cast<const LoadingInfo_Model&>(loadingInfo);
     
-  return std::make_unique<Model>(Model(std::string(loadingInfo->Path()), 0));
+  return std::make_unique<Model>(info.path, info.flags);
 }
 } // namespace rona

@@ -15,7 +15,7 @@ public:
 class Loader_ShaderProgram : public ResourceLoader {
 public:
   Loader_ShaderProgram() = default;
-  auto Load(std::unique_ptr<ResourceLoadingInfo> loadingInfo) -> std::unique_ptr<ResourceInterface> override;
+  auto Load(const ResourceLoadingInfo& loadingInfo) -> std::unique_ptr<ResourceInterface> override;
 private:
 };
 } // namespace rona

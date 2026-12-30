@@ -1,20 +1,23 @@
-#version 330 core
 layout (location = 0) in vec3 aPos;
 layout (location = 1) in vec3 aNormals;
-layout (location = 2) in vec3 aUVs;
+layout (location = 2) in vec2 aUVs;
 
-uniform mat4 projection;
-uniform mat4 view;
-uniform mat4 transform;
+layout (std140) uniform Matrices {
+  uniform mat4 projection;
+  uniform mat4 view
+};
+uniform mat4 u_transform;
 
+out VS_OUT {
+  vec3 fragPos;
+  vec3 normal;
+  vec2 uv;
+} vs_out;
 
-out vec3 o_fragPos;
-out vec3 o_normals;
 
 void main() {
-  mat4 mvp = projection * view * transform;
-  o_fragPos = aPos;
-  o_normals = normalize(transpose(inverse(mat3(transform))) * aNormals);
-  gl_Position = mvp * vec4(aPos, 1.0);   
+  vs_out.fragPos = aPos;
+  vs_out.normal = normalize(transpose(inverse(mat3(transform))) * aNormals);
+  vs_out.uv = aUVs;
+  gl_Position = projection * view * u_transform * vec4(aPos, 1.0);
 }
-

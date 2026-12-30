@@ -4,6 +4,7 @@
 
 namespace rona {
 class Engine;
+class Renderer;
 
 class SceneInterface {
 public:
@@ -11,7 +12,7 @@ public:
   virtual ~SceneInterface() {}
   virtual auto InitScene() -> void { }
   virtual auto Update(double dt) noexcept -> void = 0;
-  virtual auto Render() noexcept -> void = 0;
+  virtual auto Render(Renderer* renderer) noexcept -> void = 0;
 
   auto GetEngine() -> Engine*;
 

@@ -6,27 +6,30 @@
 namespace rona {
 class CameraOrbital : public CameraInterface {
 public:
-  math::vector3 pos{};
-  math::vector3 up{};
-  math::vector3 target{};
+  Frustum frustum;
   float radius{1};
+  math::vector3 target{};
+  math::vector3 up{};
+  math::vector3 pos{};
   float yaw{90.0f};
   float pitch{45.0f};
   float zoomSpeed{0.5f};
   float sensitivity{0.1f};
+  
+  math::matrix4 view;
 
   CameraOrbital() = default;
-  CameraOrbital(float p_radius, const math::vector3& p_target, const math::vector3& p_up) {
-    this->radius = p_radius;
-    this->target = p_target;
-    this->up = p_up;
-
-  }
+  CameraOrbital(const Frustum& p_frustum, float p_radius, const math::vector3& p_target, const math::vector3& p_up) : frustum(p_frustum), radius(p_radius), target(p_target), up(p_up) {}
 
   auto Update() -> void;
-
   auto HandleRotation() -> void;
-  auto GetViewMatrix() const noexcept -> math::matrix4;
+  auto Calculate() -> void;
+  
+
+  auto GetViewPosition() const noexcept -> math::vector3 override;
+  auto GetViewMatrix() const noexcept -> math::matrix4 override;
+  auto GetFrustum() const noexcept -> const Frustum& override;
+
 };
 
 } // namespace rona

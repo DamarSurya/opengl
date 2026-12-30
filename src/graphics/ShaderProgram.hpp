@@ -1,7 +1,8 @@
 #pragma once
-#include <vector>
 #include "gl/GLProgram.hpp"
 #include "resource/ResourceInterface.hpp"
+#include "resource/ResourceHandle.hpp"
+#include <vector>
 
 #include "math/math.hpp"
 
@@ -44,5 +45,7 @@ private:
 
 auto LoadShader_VSFS(std::string_view dirPath) -> ShaderProgram;
 auto LoadShader_VSFS(std::array<std::string, 2> sources) -> ShaderProgram;
+
+using ShaderHandle = ResourceHandle<ShaderProgram>;
 
 } // namespace rona

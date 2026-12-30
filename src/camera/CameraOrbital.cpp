@@ -11,7 +11,7 @@ auto CameraOrbital::Update() -> void {
   this->HandleRotation();
 }
 auto CameraOrbital::HandleRotation() -> void {
- 
+
   auto motion = GetEvent().GetCursorPos();
   auto scroll = GetEvent().GetScroll();
 
@@ -33,7 +33,14 @@ auto CameraOrbital::HandleRotation() -> void {
 
   this->pos = this->target + direction * this->radius;
 }
+auto CameraOrbital::Calculate() -> void {
+  frustum.Calculate();
+  view = math::lookAtRH(pos, target, up);
+}
 
-auto CameraOrbital::GetViewMatrix() const noexcept -> math::matrix4 { return math::lookAtRH(this->pos, this->target, this->up); }
+
+auto CameraOrbital::GetViewPosition() const noexcept -> math::vector3 { return pos; }
+auto CameraOrbital::GetViewMatrix() const noexcept -> math::matrix4 { return view; }
+auto CameraOrbital::GetFrustum() const noexcept -> const Frustum & {return frustum; }
 
 } // namespace rona

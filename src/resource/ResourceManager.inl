@@ -11,6 +11,7 @@ inline auto ResourceManager::Instance() -> ResourceManager& {
   return obj;
 }
 
+
 inline ResourceManager::~ResourceManager() {
   Destroy();
 }
@@ -24,7 +25,7 @@ inline auto ResourceManager::Destroy() -> void {
 template <typename T>
 inline auto ResourceManager::IsResourceRegistered() -> bool {
   static_assert(std::is_base_of_v<ResourceInterface, T>);
-  return _loader.find(GetResourceTypeID()) != _loader.end();
+  return _loader.find(GetResourceTypeID<T>()) != _loader.end();
 }
 template <typename T>
 inline auto ResourceManager::RegisterResource(std::unique_ptr<ResourceLoader> loader) -> bool {
@@ -33,7 +34,7 @@ inline auto ResourceManager::RegisterResource(std::unique_ptr<ResourceLoader> lo
     return false;
   }
   Logger::Debug("ResourceManager::RegisterResource(): Registering resource and loader.");
-  _loader.emplace(GetResourceTypeID(), std::move(loader));
+  _loader.emplace(GetResourceTypeID<T>(), std::move(loader));
   return true;
 }
 template <typename T>
@@ -53,12 +54,11 @@ inline auto ResourceManager::GetLoader() -> ResourceLoader* {
   static_assert(std::is_base_of_v<ResourceInterface, T>);
   if (_loader.find(IsResourceRegistered<T>()) == _loader.end())
     return nullptr;
-  return _loader[GetResourceTypeID()].get();
+  return _loader[GetResourceTypeID<T>()].get();
 }
 
-template <typename T, typename T_LoadingInfo>
-  requires std::is_base_of_v<ResourceLoadingInfo, T_LoadingInfo>
-inline auto ResourceManager::Load(T_LoadingInfo loadingInfo) -> ResourceHandle<T> {
+template <typename T>
+inline auto ResourceManager::Load(const ResourceLoadingInfo& loadingInfo) -> ResourceHandle<T> {
   static_assert(std::is_base_of_v<ResourceInterface, T>);
   if (loadingInfo.TypeIndex() != typeid(T)) {
     throw Exception("ResourceManager::Load(): Loading info does not matched.");
@@ -79,7 +79,7 @@ inline auto ResourceManager::Load(T_LoadingInfo loadingInfo) -> ResourceHandle<T
 
   try {
     Logger::Debug("ResourceManager::Load(): Loading...");
-    auto loadResult = loader->Load(std::make_unique<ResourceLoadingInfo>(std::move(loadingInfo)));
+    auto loadResult = loader->Load(loadingInfo);
     Logger::Debug("ResourceManager::Load(): Resource loaded.");
     auto id = _id_counter++;
     auto hash = StringHash64(path);
@@ -128,12 +128,12 @@ inline auto ResourceManager::GenerateNewHandleID() noexcept -> ResourceHandleID_
 }
 inline auto ResourceManager::ResourceTypeID_Counter() noexcept -> ResourceTypeID_t {
   static ResourceTypeID_t counter = 0;
-  Logger::Debug("Counter: {}", counter);
   return counter++;
 }
+template <typename T>
+  requires std::is_base_of_v<ResourceInterface, T>
 inline auto ResourceManager::GetResourceTypeID() noexcept -> ResourceTypeID_t {
   static auto id = ResourceTypeID_Counter();
-  Logger::Debug("ResourceID: {}", id);
   return id;
 }
 } // namespace rona

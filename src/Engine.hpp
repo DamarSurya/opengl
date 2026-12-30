@@ -11,6 +11,7 @@
 #include "WindowConfig.hpp"
 
 #include "core/Window.hpp"
+#include "core/Renderer.hpp"
 
 #include "scene/SceneInterface.hpp"
 
@@ -24,6 +25,7 @@
 #include "graphics/gl/GLVertexArray.hpp"
 
 #include "graphics/ShaderProgram.hpp"
+#include "graphics/Model.hpp"
 
 #include "resource/ResourceManager.hpp"
 
@@ -54,6 +56,7 @@ public:
   auto operator=(Engine&& rhs) -> Engine&;
 
 private:
+  Renderer renderer;
   std::unique_ptr<Impl> _impl{nullptr};
   SceneInterface* _current_scene{nullptr};
   int _exit_key{GLFW_KEY_ESCAPE};

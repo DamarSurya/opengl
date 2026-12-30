@@ -18,7 +18,7 @@ class Loader_Model : public ResourceLoader {
 public:
   
   Loader_Model() = default;
-  auto Load(std::unique_ptr<ResourceLoadingInfo> loadingInfo) -> std::unique_ptr<ResourceInterface> override;
+  auto Load(const ResourceLoadingInfo& loadingInfo) -> std::unique_ptr<ResourceInterface> override;
 
 private:
 

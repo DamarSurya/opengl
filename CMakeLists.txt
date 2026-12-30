@@ -6,7 +6,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(glfw3 REQUIRED)
 
 set(CMAKE_CXX_STANDARD 23)
-add_compile_options(-Wall -Wextra)
+add_compile_options(-Wall -Wextra -O2 -march=native )
 
 add_library(EngineLibrary)
 target_sources(EngineLibrary
@@ -18,6 +18,7 @@ target_sources(EngineLibrary
   ./src/time/Time.cpp
 
   ./src/core/Window.cpp
+  ./src/core/Renderer.cpp
 
   ./src/scene/SceneInterface.cpp
 
@@ -30,9 +31,12 @@ target_sources(EngineLibrary
   ./src/graphics/ShaderProgram.cpp
 
   ./src/camera/CameraOrbital.cpp
+  ./src/camera/Frustum.cpp
   ./src/graphics/Model.cpp
   ./src/resource/Loader_Model.cpp
   ./src/resource/Loader_ShaderProgram.cpp
+
+  ./src/resource/BasicResource.cpp
 
   PUBLIC
   FILE_SET headers
@@ -88,7 +92,5 @@ target_link_libraries(main PRIVATE
   fmt
   assimp
   xxhash
-
-  -fsanitize=address
-  -g
+  -g -fsanitize=address
 )

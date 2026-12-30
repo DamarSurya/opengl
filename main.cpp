@@ -10,10 +10,9 @@
 
 #include "math/math.hpp"
 #include "math/math/matrix_transform.hpp"
+#include "math/value_ptr.hpp"
 
-#include "resource/Loader_Model.hpp"
-#include "resource/Loader_ShaderProgram.hpp"
-#include "resource/ResourceManager.hpp"
+#include "resource/BasicResource.hpp"
 
 auto Print(const math::matrix4& mat) {
   for (std::size_t i{}; i < 4; ++i) {
@@ -34,39 +33,27 @@ public:
   rona::GLBuffer uniformBuffer;
   rona::ResourceHandle<rona::ShaderProgram> shaderHandle;
 
-  rona::CameraOrbital camera;
-  math::matrix4 project, view;
+  const float aspectRatio{(float)WINDOW_WIDTH / WINDOW_HEIGHT};
+  const float cameraPov{60.0f};
+  const float cameraRadius{10.0f};
+  const math::vector3 cameraTarget{0, 0, -5.0f};
+  const math::vector3 cameraUp{0, 1, 0};
 
-  rona::Model model;
-
-  rona::ResourceHandle<rona::Model> handle;
+  rona::CameraOrbital camera = rona::CameraOrbital(rona::Frustum(math::radians(cameraPov), aspectRatio, 0.1f, 100.0f), cameraRadius, cameraTarget, cameraUp);
+  rona::ResourceHandle<rona::Model> modelHandle;
 
   World() = default;
   auto InitScene() -> void override {
-    
+
     auto& resourceManager = rona::GetResourceManager();
-    resourceManager.RegisterResource<rona::Model>(std::make_unique<rona::Loader_Model>());
-    resourceManager.RegisterResource<rona::ShaderProgram>(std::make_unique<rona::Loader_ShaderProgram>());
-
-
-    shaderHandle = resourceManager.Load<rona::ShaderProgram>(rona::LoadingInfo_ShaderProgram("./res/shaders/uv_checker", rona::ShaderType::VSFS));
-    handle = resourceManager.Load<rona::Model>(rona::LoadingInfo_Model( "./res/models/cube/cube.obj", aiProcess_Triangulate | aiProcess_JoinIdenticalVertices));
-
+    shaderHandle = rona::BasicResource::Instance().shaders.uv_checkerboard;
+    modelHandle = rona::BasicResource::Instance().models.cube;
 
     uniformBuffer.Gen();
     uniformBuffer.Bind(GL_UNIFORM_BUFFER);
     uniformBuffer.BufferData(GL_UNIFORM_BUFFER, sizeof(float) * 16 * 2, NULL, GL_STATIC_DRAW);
 
-    auto shader = resourceManager.Get(shaderHandle);
-    shader->UniformBlockBinding("Matrices", 0);
-    uniformBuffer.BindBufferBase(GL_UNIFORM_BUFFER, 0);
 
-
-    camera.radius = 10;
-    camera.target = math::vector3(0, 0, -5.0f);
-    camera.up = math::vector3(0, 1, 0);
-
-    project = math::perspectiveRH_NO(math::radians(60.0f), (float)WINDOW_WIDTH / 600.0f, 0.1f, 500.0f);
 
     glEnable(GL_DEPTH_TEST);
     glfwSetInputMode((GLFWwindow*)GetEngine()->GetWindow()->GetHandle(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
@@ -79,15 +66,12 @@ public:
       t = rona::GetTime();
     }
     camera.Update();
-    view = camera.GetViewMatrix();
-
-    uniformBuffer.Bind(GL_UNIFORM_BUFFER);
-    uniformBuffer.BufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(float) * 16, &project[0][0]);
-    uniformBuffer.BufferSubData(GL_UNIFORM_BUFFER, sizeof(float) * 16, sizeof(float) * 16, &view[0][0]);
-
-    glBindBuffer(GL_UNIFORM_BUFFER, 0);
+    camera.Calculate();
   }
-  auto Render() noexcept -> void override {
+  std::vector<rona::LightPoint> lights = {
+      rona::LightPoint(math::vector3(-2, 5, -4), math::vector3(0.2f), math::vector3(0.5f), math::vector3(1)),
+  };
+  auto Render(rona::Renderer* renderer) noexcept -> void override {
 
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glClearColor(0, 0, 0, 1);
@@ -97,22 +81,19 @@ public:
     transform = math::rotate(transform, rona::GetTime() * math::radians(90.0f), math::vector3(1, 0, 0));
     transform = math::translate(transform, math::vector3(0, 0, -5));
 
-    auto& man = rona::ResourceManager::Instance();
-    auto shader = man.Get(shaderHandle);
-    shader->Use();
-    shader->SetMat4("transform", transform);
+    auto& resources = rona::GetResourceManager();
+    auto shader = resources.Get(shaderHandle);
+    auto model = resources.Get(modelHandle);
 
-    auto mdl = man.Get(handle);
-    if (mdl == nullptr) return;
-    for (auto& mesh : mdl->meshes) {
-      glBindVertexArray(mesh.vao);
-      if (mesh.has_faces) {
-        glDrawElements(GL_TRIANGLES, mesh.num_indices, GL_UNSIGNED_INT, 0);
-      } else {
-        glDrawArrays(GL_TRIANGLES, 0, mesh.num_vertices);
-      }
-    }
+    assert(shader != nullptr);
+    assert(model != nullptr);
 
+
+    renderer->Begin(&camera, &lights);
+
+    renderer->RenderModel(modelHandle, transform);
+
+    renderer->End();
   }
 
   ~World() {

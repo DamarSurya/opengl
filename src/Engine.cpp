@@ -3,6 +3,11 @@
 #include "error/Exception.hpp"
 #include "error/GLFW_Error.hpp"
 
+#include "resource/ResourceManager.hpp"
+#include "resource/Loader_Model.hpp"
+#include "resource/Loader_ShaderProgram.hpp"
+#include "resource/BasicResource.hpp"
+
 namespace rona {
 class Engine::Impl {
 public:
@@ -48,7 +53,8 @@ auto Engine::Run() -> void {
       if (event.IsKeyPressed(this->_exit_key)) this->Kill();
 
       this->_current_scene->Update(0);
-      this->_current_scene->Render();
+      this->_current_scene->Render(&renderer);
+      renderer.Process();
     }
     double endFrameTime = GetTime();
 
@@ -123,6 +129,14 @@ Engine::Engine(const WindowConfig& window_config) {
   glViewport(0, 0, window_config.width, window_config.height);
   
   Event::Instance().Init(&this->_impl->window);
+
+  GetResourceManager().RegisterResource<ShaderProgram>(std::make_unique<Loader_ShaderProgram>());
+  GetResourceManager().RegisterResource<Model>(std::make_unique<Loader_Model>());
+
+  BasicResource::Instance();
+
+  renderer.Init();
+
 
 };
 auto CreateEngine(const WindowConfig& window_config) -> Engine {

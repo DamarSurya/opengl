@@ -38,9 +38,8 @@ public:
   auto GetLoader() -> ResourceLoader*;
 
 
-  template <typename T, typename T_LoadingInfo>
-    requires std::is_base_of_v<ResourceLoadingInfo, T_LoadingInfo>
-  auto Load(T_LoadingInfo loadingInfo) -> ResourceHandle<T>;
+  template <typename T>
+  auto Load(const ResourceLoadingInfo& loadingInfo) -> ResourceHandle<T>;
   template <typename T>
   auto Get(const ResourceHandle<T>& handle) -> T*;
   template <typename T>
@@ -61,7 +60,10 @@ private:
   ResourceManager() = default;
 
   auto GenerateNewHandleID() noexcept -> ResourceHandleID_t;
+
   auto ResourceTypeID_Counter() noexcept -> ResourceTypeID_t;
+  template <typename T>
+    requires std::is_base_of_v<ResourceInterface, T>
   auto GetResourceTypeID() noexcept -> ResourceTypeID_t;
 
 };

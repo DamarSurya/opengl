@@ -9,6 +9,6 @@ namespace rona {
 class ResourceLoader {
 public:
   virtual ~ResourceLoader() {}
-  virtual auto Load(std::unique_ptr<ResourceLoadingInfo> loadingInfo) -> std::unique_ptr<ResourceInterface> = 0;
+  virtual auto Load(const ResourceLoadingInfo& loadingInfo) -> std::unique_ptr<ResourceInterface> = 0;
 };
 } // namespace rona
