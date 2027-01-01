@@ -29,16 +29,24 @@ public:
   auto Destroy() -> void;
 
   template <typename T>
+    requires std::is_base_of_v<ResourceInterface, T>
   auto IsResourceRegistered() -> bool;
   template <typename T>
+    requires std::is_base_of_v<ResourceInterface, T>
   auto RegisterResource(std::unique_ptr<ResourceLoader> loader) -> bool;
   template <typename T>
+    requires std::is_base_of_v<ResourceInterface, T>
   auto UnRegResource() -> bool;
   template <typename T>
+    requires std::is_base_of_v<ResourceInterface, T>
   auto GetLoader() -> ResourceLoader*;
 
 
+  template <typename T, typename U = std::remove_cvref_t<T>>
+    requires std::is_base_of_v<ResourceInterface, U>
+  auto Create(T&& value) -> ResourceHandle<U>;
   template <typename T>
+    requires std::is_base_of_v<ResourceInterface, T>
   auto Load(const ResourceLoadingInfo& loadingInfo) -> ResourceHandle<T>;
   template <typename T>
   auto Get(const ResourceHandle<T>& handle) -> T*;
@@ -59,7 +67,7 @@ private:
 
   ResourceManager() = default;
 
-  auto GenerateNewHandleID() noexcept -> ResourceHandleID_t;
+  auto GetNewHandleID() noexcept -> ResourceHandleID_t;
 
   auto ResourceTypeID_Counter() noexcept -> ResourceTypeID_t;
   template <typename T>

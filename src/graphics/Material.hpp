@@ -1,5 +1,6 @@
 #pragma once
 #include "math/vector3.hpp"
+#include "resource/ResourceHandle.hpp"
 
 namespace rona {
 class Texture;
@@ -11,8 +12,8 @@ public:
 
 class Material : public MaterialBase {
 public:
-  Texture* diffuse{nullptr};
-  Texture* specular{nullptr};
+  ResourceHandle<Texture> diffuse;
+  ResourceHandle<Texture> specular;
   float shine{};
 };
 

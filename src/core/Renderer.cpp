@@ -34,6 +34,7 @@ auto Renderer::Init() -> void {
   _materialShader = resources.Load<ShaderProgram>(LoadingInfo_ShaderProgram("res/shaders/material", ShaderType::VSFS));
   _defaultModel = resources.Load<Model>(LoadingInfo_Model("res/models/cube/cube.obj", aiProcess_Triangulate | aiProcess_JoinIdenticalVertices));
 
+
   auto* shader = GetResourceManager().Get(_defaultShader);
   _uniform_buffer.Gen();
   _uniform_buffer.Bind(GL_UNIFORM_BUFFER);
@@ -135,13 +136,15 @@ auto Renderer::Process() -> void {
       if (!model_data.isMaterialColor) {
         shader = materialShader;
         auto* material = static_cast<Material*>(model_data.material);
+        auto* diffuse = resources.Get(material->diffuse);
+        auto* specular = resources.Get(material->specular);
         shader->Use();
         shader->Set1i("u_material.diffuse", 0);
         shader->Set1i("u_material.specular", 1);
         glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, material->diffuse->id);
+        glBindTexture(GL_TEXTURE_2D, diffuse->id);
         glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_2D, material->specular->id);
+        glBindTexture(GL_TEXTURE_2D, specular->id);
         shader->Set1f("u_material.shine", material->shine);
       } else {
         shader = materialColorShader;

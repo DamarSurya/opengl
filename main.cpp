@@ -55,7 +55,7 @@ public:
   rona::Model grid;
 
   rona::MaterialColor material;
-  rona::Texture diffuse, specular;
+  rona::TextureHandle diffuse, specular;
   rona::Material mat;
 
   World() = default;
@@ -66,6 +66,7 @@ public:
     quad_sphere = resources.Load<rona::Model>(rona::LoadingInfo_Model("res/models/quad_sphere.obj", aiProcess_Triangulate | aiProcess_JoinIdenticalVertices));
     planeModel = resources.Load<rona::Model>(rona::LoadingInfo_Model("res/models/plane.obj", aiProcess_Triangulate | aiProcess_JoinIdenticalVertices));
     grid = rona::GenerateGrid(100);
+    resources.Create(grid);
 
     shaderHandle = resources.Load<rona::ShaderProgram>(rona::LoadingInfo_ShaderProgram("res/shaders/material", rona::ShaderType::VSFS));
 
@@ -78,11 +79,11 @@ public:
     material.specular = math::vector3(0.5, 0, 0);
     material.shine = 32;
 
-    diffuse = rona::LoadTexture("./res/textures/wooden_floor_diff.jpg", false);
-    specular = rona::LoadTexture("./res/textures/wooden_floor_specular.jpg", false);
+    diffuse = resources.Create(rona::LoadTexture("./res/textures/wooden_floor_diff.jpg", false));
+    specular = resources.Create(rona::LoadTexture("./res/textures/wooden_floor_specular.jpg", false));
     
-    mat.diffuse = &diffuse;
-    mat.specular = &specular;
+    mat.diffuse = diffuse;
+    mat.specular = specular;
     mat.shine = 128;
   
     glEnable(GL_DEPTH_TEST);
@@ -115,6 +116,8 @@ public:
     auto& resources = rona::GetResourceManager();
     auto shader = resources.Get(shaderHandle);
     auto plane = &grid;
+    auto diff = resources.Get(diffuse);
+    auto spec = resources.Get(specular);
   
     transform = math::matrix4(1);
     transform = math::scale(transform, math::vector3(10));
@@ -136,9 +139,9 @@ public:
     shader->Set1f("u_material.shine", material.shine);
 
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, diffuse.id);
+    glBindTexture(GL_TEXTURE_2D, diff->id);
     glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, specular.id);
+    glBindTexture(GL_TEXTURE_2D, spec->id);
     plane->Render();
 
 
