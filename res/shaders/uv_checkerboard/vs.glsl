@@ -8,10 +8,10 @@ layout (std140) uniform Matrices {
   uniform mat4 view;
 };
 
-uniform mat4 transform;
+uniform mat4 u_transform;
 out vec2 vUv;
 
 void main() {
   vUv = aUVs;
-  gl_Position = projection * view * transform * vec4(aPos, 1.0);
+  gl_Position = projection * view * u_transform * vec4(aPos, 1.0);
 }

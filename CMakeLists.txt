@@ -31,12 +31,16 @@ target_sources(EngineLibrary
   ./src/graphics/ShaderProgram.cpp
 
   ./src/camera/CameraOrbital.cpp
+  ./src/camera/CameraFPS.cpp
   ./src/camera/Frustum.cpp
   ./src/graphics/Model.cpp
+  ./src/graphics/Mesh.cpp
+  ./src/graphics/Texture.cpp
   ./src/resource/Loader_Model.cpp
   ./src/resource/Loader_ShaderProgram.cpp
 
   ./src/resource/BasicResource.cpp
+
 
   PUBLIC
   FILE_SET headers
@@ -44,6 +48,7 @@ target_sources(EngineLibrary
   BASE_DIRS
   ./src/
   ./lib/math/include/
+  ./lib/stb/include/
   FILES
   
   ./src/Engine.hpp
@@ -83,6 +88,7 @@ add_executable(main
 
 target_include_directories(main PRIVATE
   "./lib/math/include/"
+  "./lib/stb/include"
 )
 
 target_link_libraries(main PRIVATE
@@ -92,5 +98,4 @@ target_link_libraries(main PRIVATE
   fmt
   assimp
   xxhash
-  -g -fsanitize=address
 )

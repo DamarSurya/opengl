@@ -20,6 +20,9 @@ auto GLBuffer::Gen() noexcept -> void {
 auto GLBuffer::Bind(::GLenum target) const noexcept -> void {
   glBindBuffer(target, this->id);
 }
+auto GLBuffer::UnBind(::GLenum target) const noexcept -> void {
+  glBindBuffer(target, this->id);
+}
 auto GLBuffer::BufferData(::GLenum target, std::size_t size, const void* data, ::GLenum usage) const noexcept -> void {
   glBufferData(target, static_cast<::GLsizeiptr>(size), data, usage);
 }

@@ -11,6 +11,8 @@ namespace rona {
 Model::Model(const std::string& path, unsigned int importFlags) {
   Load(path, importFlags);
 }
+
+
 auto Model::Load(const std::string& path, unsigned int importFlags) -> void {
   auto importer = Assimp::Importer();
   auto scene = importer.ReadFile(path.data(), importFlags);
@@ -47,7 +49,6 @@ auto Model::ProcessMesh(aiMesh* mesh) -> void {
   std::vector<float> vertices;
   std::vector<unsigned int> indices;
   unsigned int numVerts = mesh->mNumVertices;
-  unsigned int numFaces = mesh->mNumFaces;
   bool has_faces = mesh->HasFaces();
   bool has_normals = mesh->HasNormals();
   bool has_uvs = mesh->HasTextureCoords(0);
@@ -122,7 +123,7 @@ auto Model::ProcessMesh(aiMesh* mesh) -> void {
     glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 4, (void*)(sizeof(float) * lastPointerOffset));
     lastPointerOffset += numVerts * 4;
   }
-  
+
   if (has_faces) {
     Logger::Debug("Num indices {}", indices.size());
     glGenBuffers(1, &ebo);
@@ -140,7 +141,18 @@ auto Model::ProcessMesh(aiMesh* mesh) -> void {
   m.has_normals = has_normals;
   m.has_uvs = has_uvs;
   m.has_vertex_colors = has_vertex_colors;
+}
 
+auto Model::Render() const -> void {
+  for (const auto& mesh : meshes) {
+    if (mesh.vao == 0) throw Exception("Vao model is invalid");
+    glBindVertexArray(mesh.vao);
+    if (mesh.has_faces) {
+      glDrawElements(GL_TRIANGLES, mesh.num_indices, GL_UNSIGNED_INT, 0);
+    } else {
+      glDrawArrays(GL_TRIANGLES, 0, mesh.num_vertices);
+    }
+  }
 }
 
 } // namespace rona

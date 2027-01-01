@@ -13,6 +13,7 @@ public:
   auto Gen() noexcept -> void;
 
   auto Bind(::GLenum target) const noexcept -> void;
+  auto UnBind(::GLenum target) const noexcept -> void;
   auto BufferData(::GLenum target, std::size_t size, const void* data, ::GLenum usage) const noexcept -> void;
   auto BufferSubData(::GLenum target, std::size_t offset, std::size_t size, const void* data) const noexcept -> void;
   auto BindBufferBase(::GLenum target, ui32 index) noexcept -> void;

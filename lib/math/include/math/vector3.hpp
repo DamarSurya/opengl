@@ -21,7 +21,7 @@ public:
 
   constexpr vector_t() noexcept = default;
   template <typename U>
-  constexpr vector_t(U value) noexcept;
+  explicit constexpr vector_t(U value) noexcept;
   template <typename X, typename Y, typename Z>
   constexpr vector_t(X p_x, Y p_y, Z p_z) noexcept;
   template <typename Z>

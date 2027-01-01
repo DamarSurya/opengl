@@ -10,18 +10,9 @@
 #include "resource/ResourceHandle.hpp"
 #include "resource/ResourceInterface.hpp"
 
-namespace rona {
+#include "Mesh.hpp"
 
-class Mesh {
-public:
-  ui32 vao, vbo, ebo;
-  std::size_t num_vertices{0};
-  std::size_t num_indices{0};
-  bool has_faces{false};
-  bool has_normals{false};
-  bool has_uvs{false};
-  bool has_vertex_colors{false};
-};
+namespace rona {
 
 class Model : public ResourceInterface {
 public:
@@ -29,11 +20,19 @@ public:
 
   Model() = default;
   Model(const std::string& path, unsigned int importFlags);
+  template <std::size_t Tsize>
+  inline Model(std::array<Mesh, Tsize> p_meshes) {
+    for (auto& mesh : p_meshes) {
+      meshes.emplace_back(std::move(mesh));
+    }
+  }
 
   auto Load(const std::string& path, unsigned int importFlags) -> void;
   auto ProcessScene(const aiScene* scene) -> void;
   auto ProcessNode(const aiScene* scene, aiNode* node) -> void;
   auto ProcessMesh(aiMesh* mesh) -> void;
+
+  auto Render() const -> void;
 };
 
 using ModelHandle = ResourceHandle<Model>;
